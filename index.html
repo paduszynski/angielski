@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Angielski – fiszki dla dzieci</title>
-<meta name="version" content="1.11">
-<meta name="description" content="Angielski – fiszki ze zdjęciami i wymową dla dzieci z 2 klasy: zwierzęta na farmie i małe zwierzątka.">
+<meta name="version" content="2.0">
+<meta name="description" content="Angielski – fiszki z obrazkami i wymową dla dzieci z klas 1–3: zwierzęta, szkoła, kolory, liczby, rodzina, części ciała, ubrania, jedzenie, zabawki, pogoda, przymiotniki i to be.">
 <meta name="theme-color" content="#2c5440">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
@@ -238,7 +238,7 @@ footer{color:var(--chalk-soft);text-align:center;font-size:1rem;padding:8px 14px
 
 <header class="top">
   <div class="wrap">
-    <div class="brand chalk"><span class="logo">Ab</span>Angielski<span class="ver" title="Wersja 1.11">1.11</span></div>
+    <div class="brand chalk"><span class="logo">Ab</span>Angielski<span class="ver" title="Wersja 2.0">2.0</span></div>
     <span class="wallet" id="wallet"></span>
     <button class="menu-btn" id="menu-btn" type="button" aria-haspopup="true" aria-expanded="false" aria-controls="menu">
       <span class="menu-title" id="menu-title"></span>
@@ -257,10 +257,14 @@ footer{color:var(--chalk-soft);text-align:center;font-size:1rem;padding:8px 14px
       <aside class="panel settings" aria-label="Ustawienia">
         <h2>Ustawienia</h2>
         <div class="field">
+          <span class="label">Temat</span>
+          <div class="seg" id="cat-seg"></div>
+        </div>
+        <div class="field" id="topic-field">
           <span class="label">Słówka</span>
           <div class="seg" id="topic-seg"></div>
-          <p class="hint" id="topic-hint"></p>
         </div>
+        <p class="hint" id="topic-hint" style="margin:-8px 0 16px"></p>
         <div class="field">
           <span class="label">Co widzę na fiszce?</span>
           <div class="seg" id="mode-seg">
@@ -321,7 +325,7 @@ footer{color:var(--chalk-soft);text-align:center;font-size:1rem;padding:8px 14px
 
     <section class="panel words" aria-label="Moje słówka">
       <div class="words-head">
-        <h2>Moje słówka</h2>
+        <h2 id="words-title">Moje słówka</h2>
         <span class="overall" id="overall"></span>
       </div>
       <div id="tiles"></div>
@@ -340,10 +344,10 @@ footer{color:var(--chalk-soft);text-align:center;font-size:1rem;padding:8px 14px
 </main>
 
 <footer>
-  Angielski 1.11 · kliknij zdjęcie w „Moich słówkach”, żeby usłyszeć słowo · postęp zapisuje się w tej przeglądarce
+  Angielski 2.0 · kliknij obrazek w „Moich słówkach”, żeby usłyszeć słowo · postęp zapisuje się w tej przeglądarce
   <div id="sum-slot"></div>
   <details class="credits">
-    <summary>Zdjęcia: Wikimedia Commons (autorzy i licencje)</summary>
+    <summary>Zdjęcia i ilustracje (autorzy i licencje)</summary>
     <ul id="credits"></ul>
   </details>
 </footer>
@@ -357,10 +361,38 @@ if (window.Skarbonka) Skarbonka.mountBadge(document.getElementById('wallet'), { 
 if (window.Skarbonka && Skarbonka.mountSummaryButton) Skarbonka.mountSummaryButton(document.getElementById('sum-slot'));
 
 // ---------- word list ----------
-const TOPICS = [
-  { id: 'farm', name: 'Na farmie', en: 'Farm animals' },
-  { id: 'baby', name: 'Małe zwierzątka', en: 'Baby animals' },
+// Categories follow the usual grade 1-3 course books (podstawa programowa, I etap). Each category has one or more topics.
+// ask: what the card asks in each mode (pic / word / listen); missing keys use ASK below.
+const ASK = { pic: 'Jak to jest po angielsku?', word: 'Co to znaczy? Powiedz po polsku.', listen: 'Posłuchaj. Co to jest?' };
+const CATS = [
+  { id: 'animals', name: 'Zwierzęta', en: 'Animals', ask: { word: 'Co to jest? Powiedz po polsku.', listen: 'Posłuchaj. Co to za zwierzątko?' },
+    topics: [{ id: 'farm', name: 'Na farmie', en: 'Farm animals' }, { id: 'baby', name: 'Małe zwierzątka', en: 'Baby animals' }] },
+  { id: 'school', name: 'Szkoła', en: 'School', ask: { word: 'Co to jest? Powiedz po polsku.' },
+    topics: [{ id: 'school', name: 'W szkole', en: 'At school' }] },
+  { id: 'colours', name: 'Kolory', en: 'Colours', ask: { pic: 'Jaki to kolor po angielsku?', listen: 'Posłuchaj. Jaki to kolor?' },
+    topics: [{ id: 'colours', name: 'Kolory', en: 'Colours' }] },
+  { id: 'numbers', name: 'Liczby', en: 'Numbers', ask: { pic: 'Jaka to liczba po angielsku?', listen: 'Posłuchaj. Jaka to liczba?' },
+    topics: [{ id: 'n10', name: '1–10', en: 'Numbers 1–10' }, { id: 'n20', name: '11–20', en: 'Numbers 11–20' }] },
+  { id: 'family', name: 'Rodzina', en: 'Family', ask: { pic: 'Kto to? Powiedz po angielsku.', listen: 'Posłuchaj. Kto to?' },
+    topics: [{ id: 'family', name: 'Moja rodzina', en: 'My family' }] },
+  { id: 'body', name: 'Części ciała', en: 'My body', topics: [{ id: 'body', name: 'Części ciała', en: 'My body' }] },
+  { id: 'clothes', name: 'Ubrania', en: 'Clothes', topics: [{ id: 'clothes', name: 'Ubrania', en: 'Clothes' }] },
+  { id: 'food', name: 'Jedzenie', en: 'Food',
+    topics: [{ id: 'fruit', name: 'Owoce i warzywa', en: 'Fruit and vegetables' }, { id: 'meals', name: 'Na talerzu', en: 'Food and drinks' }] },
+  { id: 'toys', name: 'Zabawki', en: 'Toys', topics: [{ id: 'toys', name: 'Zabawki', en: 'Toys' }] },
+  { id: 'weather', name: 'Pogoda', en: 'Weather', ask: { pic: 'Jaka pogoda? Powiedz po angielsku.' },
+    topics: [{ id: 'weather', name: 'Pogoda', en: 'Weather' }, { id: 'seasons', name: 'Pory roku', en: 'Seasons' }] },
+  { id: 'adj', name: 'Jaki? Jaka?', en: 'Adjectives', ask: { pic: 'Jaki jest? Powiedz po angielsku.' },
+    topics: [{ id: 'opposites', name: 'Przeciwieństwa', en: 'Opposites' }, { id: 'feelings', name: 'Jak się czujesz?', en: 'Feelings' }] },
+  { id: 'tobe', name: 'I am, you are', en: 'to be', ask: { pic: 'Kto? Powiedz z am, is albo are.' },
+    topics: [{ id: 'tobe', name: 'Ja jestem, ty jesteś…', en: 'I am, you are…' }] },
 ];
+const TOPICS = CATS.flatMap(c => c.topics.map(t => ({ ...t, cat: c.id })));
+const NUM_PL = ['jeden', 'dwa', 'trzy', 'cztery', 'pięć', 'sześć', 'siedem', 'osiem', 'dziewięć', 'dziesięć', 'jedenaście', 'dwanaście',
+  'trzynaście', 'czternaście', 'piętnaście', 'szesnaście', 'siedemnaście', 'osiemnaście', 'dziewiętnaście', 'dwadzieścia'];
+const NUM_EN = ['one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten', 'eleven', 'twelve', 'thirteen',
+  'fourteen', 'fifteen', 'sixteen', 'seventeen', 'eighteen', 'nineteen', 'twenty'];
+// id: the word's key in saved progress and its picture img/<id>.webp; defaults to en
 const WORDS = [
   { en: 'sheep', pl: 'owca', topic: 'farm', say: "There's a sheep." },
   { en: 'duck', pl: 'kaczka', topic: 'farm', say: "There's a duck." },
@@ -377,8 +409,136 @@ const WORDS = [
   { en: 'duckling', pl: 'kaczątko', topic: 'baby', say: 'A duck has got a duckling.' },
   { en: 'kitten', pl: 'kotek', topic: 'baby', say: 'A cat has got a kitten.' },
   { en: 'puppy', pl: 'szczeniaczek', topic: 'baby', say: 'A dog has got a puppy.' },
+
+  { en: 'pencil', pl: 'ołówek', topic: 'school', say: 'This is my pencil.' },
+  { en: 'pen', pl: 'długopis', topic: 'school', say: 'This is my pen.' },
+  { en: 'crayon', pl: 'kredka', topic: 'school', say: 'This is my crayon.' },
+  { en: 'ruler', pl: 'linijka', topic: 'school', say: 'This is my ruler.' },
+  { en: 'book', pl: 'książka', topic: 'school', say: 'This is my book.' },
+  { en: 'notebook', pl: 'zeszyt', topic: 'school', say: 'This is my notebook.' },
+  { en: 'schoolbag', pl: 'plecak', topic: 'school', say: 'This is my schoolbag.' },
+  { en: 'scissors', pl: 'nożyczki', topic: 'school', say: 'These are my scissors.' },
+  { en: 'paintbrush', pl: 'pędzel', topic: 'school', say: 'This is my paintbrush.' },
+  { en: 'chair', pl: 'krzesło', topic: 'school', say: 'Sit on your chair, please.' },
+  { en: 'teacher', pl: 'nauczyciel', topic: 'school', say: 'This is my teacher.' },
+  { en: 'school', pl: 'szkoła', topic: 'school', say: 'This is my school.' },
+
+  { en: 'red', pl: 'czerwony', topic: 'colours', say: 'The apple is red.' },
+  { en: 'blue', pl: 'niebieski', topic: 'colours', say: 'The sky is blue.' },
+  { en: 'yellow', pl: 'żółty', topic: 'colours', say: 'The sun is yellow.' },
+  { en: 'green', pl: 'zielony', topic: 'colours', say: 'The grass is green.' },
+  { en: 'orange', pl: 'pomarańczowy', topic: 'colours', say: 'The carrot is orange.' },
+  { en: 'pink', pl: 'różowy', topic: 'colours', say: 'The pig is pink.' },
+  { en: 'purple', pl: 'fioletowy', topic: 'colours', say: 'My bag is purple.' },
+  { en: 'brown', pl: 'brązowy', topic: 'colours', say: 'The bear is brown.' },
+  { en: 'black', pl: 'czarny', topic: 'colours', say: 'The cat is black.' },
+  { en: 'white', pl: 'biały', topic: 'colours', say: 'The snow is white.' },
+  { en: 'grey', pl: 'szary', topic: 'colours', say: 'The elephant is grey.' },
+
+  ...NUM_EN.map((en, i) => ({ en, pl: NUM_PL[i], topic: i < 10 ? 'n10' : 'n20', say: `I can see ${en} star${i ? 's' : ''}.` })),
+
+  { en: 'mum', pl: 'mama', topic: 'family', say: 'This is my mum.' },
+  { en: 'dad', pl: 'tata', topic: 'family', say: 'This is my dad.' },
+  { en: 'brother', pl: 'brat', topic: 'family', say: 'This is my brother.' },
+  { en: 'sister', pl: 'siostra', topic: 'family', say: 'This is my sister.' },
+  { en: 'grandma', pl: 'babcia', topic: 'family', say: 'This is my grandma.' },
+  { en: 'grandpa', pl: 'dziadek', topic: 'family', say: 'This is my grandpa.' },
+  { en: 'baby', pl: 'dzidziuś', topic: 'family', say: 'The baby is small.' },
+  { en: 'family', pl: 'rodzina', topic: 'family', say: 'I love my family.' },
+
+  { en: 'face', pl: 'twarz', topic: 'body', say: 'Wash your face!' },
+  { en: 'eye', pl: 'oko', topic: 'body', say: 'Close your eyes!' },
+  { en: 'ear', pl: 'ucho', topic: 'body', say: 'Touch your ear!' },
+  { en: 'nose', pl: 'nos', topic: 'body', say: 'Touch your nose!' },
+  { en: 'mouth', pl: 'usta', topic: 'body', say: 'Open your mouth!' },
+  { en: 'tooth', pl: 'ząb', topic: 'body', say: 'Brush your teeth!' },
+  { en: 'hair', pl: 'włosy', topic: 'body', say: 'Brush your hair!' },
+  { en: 'hand', pl: 'dłoń', topic: 'body', say: 'Clap your hands!' },
+  { en: 'finger', pl: 'palec', topic: 'body', say: 'Show me one finger!' },
+  { en: 'arm', pl: 'ręka (ramię)', topic: 'body', say: 'Wave your arms!' },
+  { en: 'leg', pl: 'noga', topic: 'body', say: 'Stand on one leg!' },
+  { en: 'foot', pl: 'stopa', topic: 'body', say: 'Stamp your feet!' },
+
+  { en: 'T-shirt', id: 't-shirt', pl: 'koszulka', topic: 'clothes', say: "I'm wearing a T-shirt." },
+  { en: 'trousers', pl: 'spodnie', topic: 'clothes', say: "I'm wearing trousers." },
+  { en: 'dress', pl: 'sukienka', topic: 'clothes', say: "I'm wearing a dress." },
+  { en: 'shorts', pl: 'krótkie spodenki', topic: 'clothes', say: "I'm wearing shorts." },
+  { en: 'shoes', pl: 'buty', topic: 'clothes', say: 'Put on your shoes!' },
+  { en: 'socks', pl: 'skarpetki', topic: 'clothes', say: 'Put on your socks!' },
+  { en: 'hat', pl: 'kapelusz', topic: 'clothes', say: "I'm wearing a hat." },
+  { en: 'cap', pl: 'czapka z daszkiem', topic: 'clothes', say: "I'm wearing a cap." },
+  { en: 'coat', pl: 'płaszcz', topic: 'clothes', say: 'Put on your coat!' },
+  { en: 'scarf', pl: 'szalik', topic: 'clothes', say: 'Put on your scarf!' },
+  { en: 'gloves', pl: 'rękawiczki', topic: 'clothes', say: 'Put on your gloves!' },
+  { en: 'boots', pl: 'kozaki', topic: 'clothes', say: 'Put on your boots!' },
+
+  { en: 'apple', pl: 'jabłko', topic: 'fruit', say: 'I like apples.' },
+  { en: 'banana', pl: 'banan', topic: 'fruit', say: 'I like bananas.' },
+  { en: 'orange', id: 'orange-fruit', pl: 'pomarańcza', topic: 'fruit', say: 'I like oranges.' },
+  { en: 'pear', pl: 'gruszka', topic: 'fruit', say: 'I like pears.' },
+  { en: 'strawberry', pl: 'truskawka', topic: 'fruit', say: 'I like strawberries.' },
+  { en: 'carrot', pl: 'marchewka', topic: 'fruit', say: 'I like carrots.' },
+  { en: 'tomato', pl: 'pomidor', topic: 'fruit', say: 'I like tomatoes.' },
+  { en: 'bread', pl: 'chleb', topic: 'meals', say: 'I like bread.' },
+  { en: 'cheese', pl: 'ser', topic: 'meals', say: 'I like cheese.' },
+  { en: 'egg', pl: 'jajko', topic: 'meals', say: 'I like eggs.' },
+  { en: 'milk', pl: 'mleko', topic: 'meals', say: 'I like milk.' },
+  { en: 'juice', pl: 'sok', topic: 'meals', say: 'I like apple juice.' },
+  { en: 'sandwich', pl: 'kanapka', topic: 'meals', say: 'I like sandwiches.' },
+  { en: 'pizza', pl: 'pizza', topic: 'meals', say: 'I like pizza.' },
+  { en: 'ice cream', id: 'ice-cream', pl: 'lody', topic: 'meals', say: 'I like ice cream.' },
+  { en: 'cake', pl: 'ciasto', topic: 'meals', say: 'I like cake.' },
+
+  { en: 'ball', pl: 'piłka', topic: 'toys', say: "I've got a ball." },
+  { en: 'teddy bear', id: 'teddy-bear', pl: 'miś', topic: 'toys', say: "I've got a teddy bear." },
+  { en: 'car', pl: 'samochodzik', topic: 'toys', say: "I've got a car." },
+  { en: 'train', pl: 'pociąg', topic: 'toys', say: "I've got a train." },
+  { en: 'plane', pl: 'samolot', topic: 'toys', say: "I've got a plane." },
+  { en: 'kite', pl: 'latawiec', topic: 'toys', say: "I've got a kite." },
+  { en: 'yo-yo', pl: 'jo-jo', topic: 'toys', say: "I've got a yo-yo." },
+  { en: 'robot', pl: 'robot', topic: 'toys', say: "I've got a robot." },
+  { en: 'balloon', pl: 'balonik', topic: 'toys', say: "I've got a balloon." },
+  { en: 'puzzle', pl: 'układanka (puzzle)', topic: 'toys', say: "I've got a puzzle." },
+  { en: 'bike', pl: 'rower', topic: 'toys', say: "I've got a bike." },
+  { en: 'drum', pl: 'bębenek', topic: 'toys', say: "I've got a drum." },
+
+  { en: 'sunny', pl: 'słonecznie', topic: 'weather', say: "It's sunny." },
+  { en: 'cloudy', pl: 'pochmurno', topic: 'weather', say: "It's cloudy." },
+  { en: 'rainy', pl: 'deszczowo', topic: 'weather', say: "It's rainy." },
+  { en: 'snowy', pl: 'śnieżnie', topic: 'weather', say: "It's snowy." },
+  { en: 'windy', pl: 'wietrznie', topic: 'weather', say: "It's windy." },
+  { en: 'stormy', pl: 'burzowo', topic: 'weather', say: "It's stormy." },
+  { en: 'spring', pl: 'wiosna', topic: 'seasons', say: 'Flowers grow in spring.' },
+  { en: 'summer', pl: 'lato', topic: 'seasons', say: "It's hot in summer." },
+  { en: 'autumn', pl: 'jesień', topic: 'seasons', say: 'Leaves fall in autumn.' },
+  { en: 'winter', pl: 'zima', topic: 'seasons', say: "It's cold in winter." },
+
+  { en: 'big', pl: 'duży', topic: 'opposites', say: 'The teddy bear is big.' },
+  { en: 'small', pl: 'mały', topic: 'opposites', say: 'The teddy bear is small.' },
+  { en: 'long', pl: 'długi', topic: 'opposites', say: 'The pencil is long.' },
+  { en: 'short', pl: 'krótki', topic: 'opposites', say: 'The pencil is short.' },
+  { en: 'fast', pl: 'szybki', topic: 'opposites', say: 'The car is fast.' },
+  { en: 'slow', pl: 'wolny', topic: 'opposites', say: 'The snail is slow.' },
+  { en: 'hot', pl: 'gorący (jest mi gorąco)', topic: 'opposites', say: "I'm hot." },
+  { en: 'cold', pl: 'zimny (jest mi zimno)', topic: 'opposites', say: "I'm cold." },
+  { en: 'happy', pl: 'wesoły', topic: 'feelings', say: "I'm happy." },
+  { en: 'sad', pl: 'smutny', topic: 'feelings', say: "I'm sad." },
+  { en: 'angry', pl: 'zły', topic: 'feelings', say: "I'm angry." },
+  { en: 'tired', pl: 'zmęczony', topic: 'feelings', say: "I'm tired." },
+  { en: 'scared', pl: 'przestraszony', topic: 'feelings', say: "I'm scared." },
+  { en: 'hungry', pl: 'głodny', topic: 'feelings', say: "I'm hungry." },
+
+  // the verb to be with personal pronouns; the sentence also shows the short form
+  { en: 'I am', id: 'i-am', pl: 'ja jestem', topic: 'tobe', say: "I am seven. I'm seven." },
+  { en: 'you are', id: 'you-are', pl: 'ty jesteś (wy jesteście)', topic: 'tobe', say: "You are my friend. You're my friend." },
+  { en: 'he is', id: 'he-is', pl: 'on jest', topic: 'tobe', say: "He is my brother. He's my brother." },
+  { en: 'she is', id: 'she-is', pl: 'ona jest', topic: 'tobe', say: "She is my sister. She's my sister." },
+  { en: 'it is', id: 'it-is', pl: 'ono jest (to jest)', topic: 'tobe', say: "It is a dog. It's a dog." },
+  { en: 'we are', id: 'we-are', pl: 'my jesteśmy', topic: 'tobe', say: "We are friends. We're friends." },
+  { en: 'they are', id: 'they-are', pl: 'oni są (one są)', topic: 'tobe', say: "They are happy. They're happy." },
 ];
-const img = w => `img/${w.en}.webp`;
+WORDS.forEach(w => { w.id = w.id || w.en; w.cat = TOPICS.find(t => t.id === w.topic).cat; });
+const img = w => `img/${w.id}.webp`;
 
 // [word, author, licence, licence url, file page]
 const CREDITS = [
@@ -462,7 +622,7 @@ if ('serviceWorker' in navigator && location.protocol !== 'file:') {
 (() => {
   const $ = id => document.getElementById(id);
   const LS = 'angielski.fiszki.v1';
-  const DEFAULTS = { topic: 'all', mode: 'pic', size: '10', speak: 'on', pl: 'on' };
+  const DEFAULTS = { cat: 'animals', topic: 'all', mode: 'pic', size: '10', speak: 'on', pl: 'on' };
   const PRAISE = ['Brawo!', 'Super!', 'Świetnie!', 'Well done!', 'Great!', 'Ekstra!', 'Tak jest!', 'Good job!'];
   const SPK = '<svg aria-hidden="true"><use href="#spk"/></svg>';
 
@@ -471,11 +631,15 @@ if ('serviceWorker' in navigator && location.protocol !== 'file:') {
   store = { settings: { ...DEFAULTS, ...(store && store.settings) }, words: (store && store.words) || {} };
   const save = () => { try { localStorage.setItem(LS, JSON.stringify(store)); } catch (e) {} };
   const S = store.settings;
+  const catOf = id => CATS.find(c => c.id === id) || CATS[0];
+  // a topic from another category (or one saved before categories existed) falls back to the whole category
+  if (!catOf(S.cat).topics.some(t => t.id === S.topic)) S.topic = 'all';
+  S.cat = catOf(S.cat).id;
 
   // level: 0 = never seen, 1..4 = box (1 = needs work, 4 = mastered)
-  const level = w => { const r = store.words[w.en]; return r ? r.box + 1 : 0; };
+  const level = w => { const r = store.words[w.id]; return r ? r.box + 1 : 0; };
   const weight = w => [3, 6, 4, 2, 1][level(w)];
-  const eligible = () => WORDS.filter(w => S.topic === 'all' || w.topic === S.topic);
+  const eligible = () => WORDS.filter(w => w.cat === S.cat && (S.topic === 'all' || w.topic === S.topic));
 
   function sample(list, size) {
     const pool = list.map(w => ({ w, wt: weight(w) }));
@@ -490,10 +654,10 @@ if ('serviceWorker' in navigator && location.protocol !== 'file:') {
   }
 
   function record(w, ok) {
-    const r = store.words[w.en] || { box: 0, ok: 0, bad: 0 };
-    if (ok) { r.ok++; r.box = store.words[w.en] ? Math.min(3, r.box + 1) : 1; }
+    const r = store.words[w.id] || { box: 0, ok: 0, bad: 0 };
+    if (ok) { r.ok++; r.box = store.words[w.id] ? Math.min(3, r.box + 1) : 1; }
     else { r.bad++; r.box = 0; }
-    store.words[w.en] = r;
+    store.words[w.id] = r;
     save();
   }
 
@@ -532,12 +696,13 @@ if ('serviceWorker' in navigator && location.protocol !== 'file:') {
     if (!c) return;
     const w = c.w;
     const badge = c.retry ? '<span class="badge">Jeszcze raz</span>' : '';
+    const ask = { ...ASK, ...catOf(w.cat).ask }[S.mode];
     if (S.mode === 'pic') {
-      $('front').innerHTML = `${badge}${photo(w)}<p class="prompt">Jak to jest po angielsku?</p>`;
+      $('front').innerHTML = `${badge}${photo(w)}<p class="prompt">${ask}</p>`;
     } else if (S.mode === 'word') {
-      $('front').innerHTML = `${badge}<p class="word"><u>${w.en}</u>${sayBtn(w.en)}</p><p class="prompt">Co to jest? Powiedz po polsku.</p>`;
+      $('front').innerHTML = `${badge}<p class="word"><u>${w.en}</u>${sayBtn(w.en)}</p><p class="prompt">${ask}</p>`;
     } else {
-      $('front').innerHTML = `${badge}${sayBtn(w.en, 'big')}<p class="prompt">Posłuchaj. Co to za zwierzątko?</p>`;
+      $('front').innerHTML = `${badge}${sayBtn(w.en, 'big')}<p class="prompt">${ask}</p>`;
     }
     $('back').innerHTML = `${photo(w)}<p class="word"><u>${w.en}</u>${sayBtn(w.en)}</p>${plLine(w)}
       <button class="sentence" type="button" data-say="${w.say}">${SPK}${w.say}</button><p class="fb" id="fb"></p>`;
@@ -590,7 +755,7 @@ if ('serviceWorker' in navigator && location.protocol !== 'file:') {
     const tooFast = performance.now() - shownAt < 500;
     if (STARS) { if (!ok) STARS.wrong(); else if (tooFast) {} else if (c.retry || R.review) STARS.retry(); else STARS.correct(); }
     if (ok) { R.streak++; R.best = Math.max(R.best, R.streak); if (R.streak % 5 === 0) confetti(50); }
-    else { R.streak = 0; R.mistakes.set(c.w.en, c.w); }
+    else { R.streak = 0; R.mistakes.set(c.w.id, c.w); }
     phase = ok ? 'ok' : 'bad';
     const card = $('card');
     card.classList.add(ok ? 'ok' : 'bad');
@@ -655,36 +820,52 @@ if ('serviceWorker' in navigator && location.protocol !== 'file:') {
   });
 
   // ---------- settings ----------
-  $('topic-seg').innerHTML = [...TOPICS.map(t => [t.id, t.name]), ['all', 'Wszystkie']]
-    .map(([v, l]) => `<button type="button" data-v="${v}">${l}</button>`).join('');
-  const segs = { 'topic-seg': 'topic', 'mode-seg': 'mode', 'size-seg': 'size', 'speak-seg': 'speak', 'pl-seg': 'pl' };
+  $('cat-seg').innerHTML = CATS.map(c => `<button type="button" data-v="${c.id}">${c.name}</button>`).join('');
+  // the topic buttons depend on the category: rebuilt whenever it changes; one-topic categories hide the field
+  function renderTopics() {
+    const ts = catOf(S.cat).topics;
+    $('topic-field').hidden = ts.length < 2;
+    $('topic-seg').innerHTML = [...ts.map(t => [t.id, t.name]), ['all', 'Wszystkie']]
+      .map(([v, l]) => `<button type="button" data-v="${v}">${l}</button>`).join('');
+    bind('topic-seg', 'topic');
+  }
+  const segs = { 'cat-seg': 'cat', 'topic-seg': 'topic', 'mode-seg': 'mode', 'size-seg': 'size', 'speak-seg': 'speak', 'pl-seg': 'pl' };
   function renderSettings() {
     for (const [id, k] of Object.entries(segs))
       $(id).querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.v === S[k])));
     const n = eligible().length;
     $('topic-hint').textContent = `${n} ${n === 1 ? 'słówko' : n % 10 >= 2 && n % 10 <= 4 && (n % 100 < 12 || n % 100 > 14) ? 'słówka' : 'słówek'}`;
   }
-  for (const [id, k] of Object.entries(segs))
+  function bind(id, k) {
     $(id).querySelectorAll('button').forEach(b => b.onclick = () => {
+      if (k === 'cat' && S.cat !== b.dataset.v) { S.topic = 'all'; S.cat = b.dataset.v; renderTopics(); renderTiles(); }
       S[k] = b.dataset.v; save(); renderSettings();
       if (k === 'pl') { const p = $('back').querySelector('.pl'); if (p) p.hidden = S.pl !== 'on'; }
-      else if (k !== 'speak' && k !== 'pl') newRound();
+      else if (k !== 'speak') newRound();
     });
+  }
+  renderTopics();
+  for (const [id, k] of Object.entries(segs)) if (k !== 'topic') bind(id, k);
   $('new-round').onclick = () => newRound();
 
   // ---------- my words ----------
   function renderTiles() {
+    // only the chosen category: all of them together would be a wall of 150 pictures
+    const cat = catOf(S.cat), words = WORDS.filter(w => w.cat === cat.id);
     let html = '', mastered = 0;
-    for (const t of TOPICS) {
-      html += `<p class="topic-title">${t.name} · <i>${t.en}</i></p><div class="tiles">`;
-      for (const w of WORDS.filter(w => w.topic === t.id)) {
+    $('words-title').textContent = `Moje słówka · ${cat.name}`;
+    for (const t of cat.topics) {
+      if (cat.topics.length > 1) html += `<p class="topic-title">${t.name} · <i>${t.en}</i></p>`;
+      html += '<div class="tiles">';
+      for (const w of words.filter(w => w.topic === t.id)) {
         const lv = level(w); if (lv === 4) mastered++;
         html += `<button class="tile l${lv}" type="button" data-say="${w.en}" aria-label="${w.en}, ${w.pl}"><img src="${img(w)}" alt="" loading="lazy" width="640" height="480"><span>${w.en}</span></button>`;
       }
       html += '</div>';
     }
     $('tiles').innerHTML = html;
-    $('overall').textContent = `Umiem ${mastered} z ${WORDS.length}`;
+    const all = WORDS.filter(w => level(w) === 4).length;
+    $('overall').textContent = `Umiem ${mastered} z ${words.length} · razem ${all} z ${WORDS.length}`;
   }
   function resetPrompt() {
     const box = $('reset-box');
@@ -697,7 +878,9 @@ if ('serviceWorker' in navigator && location.protocol !== 'file:') {
 
   $('credits').innerHTML = CREDITS.map(([w, a, l, lu, p]) =>
     `<li><a href="${p}" target="_blank" rel="noopener">${w}</a>: ${a}, ${lu ? `<a href="${lu}" target="_blank" rel="noopener">${l}</a>` : l}</li>`).join('') +
-    '<li>Zdjęcia przycięte i zmniejszone.</li>';
+    '<li>Zdjęcia zwierząt z Wikimedia Commons, przycięte i zmniejszone.</li>' +
+    '<li>Pozostałe ilustracje: <a href="https://github.com/googlefonts/noto-emoji" target="_blank" rel="noopener">Noto Emoji 3D</a> (Google), ' +
+    '<a href="https://www.apache.org/licenses/LICENSE-2.0" target="_blank" rel="noopener">Apache 2.0</a>; złożone w <code>tools/make-pics.cjs</code>.</li>';
 
   renderSettings();
   renderTiles();
