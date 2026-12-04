@@ -216,12 +216,10 @@ kbd{font-family:inherit;border:1.5px solid var(--chalk-soft);border-bottom-width
 .gap.ok{color:var(--green);border-color:var(--green)} .gap.bad{color:var(--pink);border-color:var(--pink)}
 .opts{flex-wrap:wrap;max-width:640px}
 .opts .btn{max-width:none;flex:1 1 140px}
-.opts .btn kbd{font-size:.8em;margin-right:4px;color:var(--chalk-soft)}
 .opts .btn.ok{border-color:var(--green);color:var(--green)} .opts .btn.bad{border-color:var(--pink);color:var(--pink)}
 .opts .btn:disabled{cursor:default}
 .g-mistakes{list-style:none;padding:0;margin:0 0 8px;display:flex;flex-direction:column;gap:4px}
 .g-mistakes .link{color:var(--pink);font-size:1.15rem}
-@media (hover:none){.opts .btn kbd{display:none}}
 
 /* ---------- summary ---------- */
 .summary{text-align:center;padding:26px 16px;display:flex;flex-direction:column;align-items:center;gap:8px}
@@ -292,7 +290,7 @@ footer{color:var(--chalk-soft);text-align:center;font-size:1rem;padding:8px 14px
 
 <header class="top">
   <div class="wrap">
-    <div class="brand chalk">Angielski<span class="ver" title="Wersja 2.9">2.9</span></div>
+    <div class="brand chalk">Angielski<span class="ver" title="Wersja 2.10">2.10</span></div>
     <span class="wallet" id="wallet"></span>
     <button class="menu-btn" id="menu-btn" type="button" aria-haspopup="true" aria-expanded="false" aria-controls="menu">
       <span class="menu-title" id="menu-title"></span>
@@ -406,7 +404,7 @@ footer{color:var(--chalk-soft);text-align:center;font-size:1rem;padding:8px 14px
 </main>
 
 <footer>
-  Angielski 2.9 · kliknij obrazek w „Moich słówkach”, żeby usłyszeć słowo · postęp zapisuje się w tej przeglądarce
+  Angielski 2.10 · kliknij obrazek w „Moich słówkach”, żeby usłyszeć słowo · postęp zapisuje się w tej przeglądarce
   <div id="sum-slot"></div>
   <details class="credits">
     <summary>Zdjęcia i ilustracje (autorzy i licencje)</summary>
@@ -1649,10 +1647,10 @@ function quiz({ tab, p, title, SETS, LS, groups }) {
     $('opts').innerHTML = '';
     opts.forEach((o, i) => {
       const b = document.createElement('button');
-      b.type = 'button'; b.className = 'btn opt'; b.innerHTML = `<kbd>${i + 1}</kbd> ${o}`; b.dataset.v = o;
+      b.type = 'button'; b.className = 'btn opt'; b.textContent = o; b.dataset.v = o;
       b.onclick = () => answer(o); $('opts').append(b);
     });
-    $('hint').innerHTML = `Kliknij odpowiedź albo naciśnij ${opts.map((_, i) => `<kbd>${i + 1}</kbd>`).join(' ')}`;
+    $('hint').textContent = 'Kliknij odpowiedź';
     stats();
   }
   function stats() {
