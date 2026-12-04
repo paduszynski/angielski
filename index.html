@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Angielski – fiszki dla dzieci</title>
 <meta name="version" content="2.1">
-<meta name="description" content="Angielski – fiszki z obrazkami i wymową dla dzieci z klas 1–4: słówka z obrazkami, pisanie i dyktando, gramatyka (am/is/are, has got, can, there is, Present Simple).">
+<meta name="description" content="Angielski – fiszki z obrazkami i wymową dla dzieci z klas 1–4: słówka z obrazkami, pisanie i dyktando, gramatyka (am/is/are, has got, can, there is) i czasy (Present Simple, Present Continuous, Past Simple, going to).">
 <meta name="theme-color" content="#2c5440">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
@@ -282,7 +282,7 @@ footer{color:var(--chalk-soft);text-align:center;font-size:1rem;padding:8px 14px
 
 <header class="top">
   <div class="wrap">
-    <div class="brand chalk"><span class="logo">Ab</span>Angielski<span class="ver" title="Wersja 2.2">2.2</span></div>
+    <div class="brand chalk"><span class="logo">Ab</span>Angielski<span class="ver" title="Wersja 2.3">2.3</span></div>
     <span class="wallet" id="wallet"></span>
     <button class="menu-btn" id="menu-btn" type="button" aria-haspopup="true" aria-expanded="false" aria-controls="menu">
       <span class="menu-title" id="menu-title"></span>
@@ -292,6 +292,7 @@ footer{color:var(--chalk-soft);text-align:center;font-size:1rem;padding:8px 14px
       <button class="menu-item" type="button" data-tab="fiszki"><b>Fiszki</b><span>Zdjęcie, słówko i wymowa · wybierz temat:</span></button>
       <div class="menu-cats"><div class="seg" id="menu-cats" role="group" aria-label="Temat fiszek"></div></div>
       <button class="menu-item" type="button" data-tab="gramatyka"><b>Gramatyka</b><span>Zdania z luką: am / is / are, has got, can…</span></button>
+      <button class="menu-item" type="button" data-tab="czasy"><b>Czasy</b><span>Present Simple i Continuous, was / were, Past Simple, going to</span></button>
       <a class="menu-item" href="/naukagry/"><b>Gry ★</b><span>Wydaj gwiazdki na gry</span></a>
     </nav>
   </div>
@@ -389,60 +390,12 @@ footer{color:var(--chalk-soft);text-align:center;font-size:1rem;padding:8px 14px
       </div>
     </section>
   </section>
-  <section id="tab-gramatyka" class="tabpanel" aria-label="Gramatyka" hidden>
-    <div class="layout">
-      <aside class="panel settings" aria-label="Ustawienia gramatyki">
-        <h2>Gramatyka</h2>
-        <div class="field">
-          <span class="label">Co ćwiczę?</span>
-          <div class="seg" id="g-set-seg"></div>
-          <p class="hint" id="g-set-hint"></p>
-        </div>
-        <div class="field">
-          <span class="label">Ile zdań w rundzie?</span>
-          <div class="seg" id="g-size-seg">
-            <button type="button" data-v="5">5</button>
-            <button type="button" data-v="10">10</button>
-            <button type="button" data-v="all">Wszystkie</button>
-          </div>
-        </div>
-        <div class="field">
-          <span class="label">Tłumaczenie po polsku</span>
-          <div class="seg" id="g-pl-seg">
-            <button type="button" data-v="on">Pokaż</button>
-            <button type="button" data-v="off">Ukryj</button>
-          </div>
-        </div>
-        <div class="field">
-          <button class="btn primary" type="button" id="g-new" style="flex:none;min-height:0;padding:6px 16px;font-size:1.2rem">Nowa runda ↻</button>
-        </div>
-      </aside>
-
-      <div class="stage">
-        <div class="stats">
-          <div class="stat ok"><b id="g-ok">0</b><span>Dobrze</span></div>
-          <div class="stat bad"><b id="g-bad">0</b><span>Jeszcze raz</span></div>
-          <div class="stat streak"><b id="g-streak">0</b><span>Seria</span></div>
-          <div class="stat"><b id="g-left">0</b><span>Zostało</span></div>
-        </div>
-        <div class="play" id="g-play">
-          <details class="rule" id="g-rule" open><summary>Ściąga: <span id="g-rule-name"></span></summary><p id="g-rule-body"></p></details>
-          <div class="qcard" id="g-card" aria-live="polite">
-            <p class="qsent" id="g-sent"></p>
-            <p class="pl" id="g-pl"></p>
-            <p class="fb" id="g-fb"></p>
-          </div>
-          <div class="actions opts" id="g-opts"></div>
-          <p class="kbd-hint" id="g-hint"></p>
-        </div>
-        <div class="panel summary hidden" id="g-summary"></div>
-      </div>
-    </div>
-  </section>
+  <section id="tab-gramatyka" class="tabpanel" aria-label="Gramatyka" hidden></section>
+  <section id="tab-czasy" class="tabpanel" aria-label="Czasy" hidden></section>
 </main>
 
 <footer>
-  Angielski 2.2 · kliknij obrazek w „Moich słówkach”, żeby usłyszeć słowo · postęp zapisuje się w tej przeglądarce
+  Angielski 2.3 · kliknij obrazek w „Moich słówkach”, żeby usłyszeć słowo · postęp zapisuje się w tej przeglądarce
   <div id="sum-slot"></div>
   <details class="credits">
     <summary>Zdjęcia i ilustracje (autorzy i licencje)</summary>
@@ -947,6 +900,10 @@ const GRAMMAR = [
     ['___ apples are very good. (blisko)', 'These', ['This', 'That'], 'Te jabłka są bardzo dobre.'],
     ["What's ___? (daleko)", 'that', ['those', 'these'], 'Co to jest (tam)?'],
   ] },
+];
+
+// Czasy: the tenses, in the order a grade 4-5 course book brings them; same quiz as Gramatyka (sentence, gap, 2-3 answers)
+const TENSES = [
   { id: 'simple', name: 'Present Simple', rule: 'Zwykle, codziennie: <b>I / you / we / they</b> play · <b>he / she / it</b> plays.<br>Uwaga: watches, goes, does, brushes, has. Przeczenie: don\'t / doesn\'t + czasownik bez -s.', items: [
     ['She ___ tennis on Monday.', 'plays', ['play'], 'Ona gra w tenisa w poniedziałek.'],
     ['I ___ breakfast at seven.', 'have', ['has'], 'Jem śniadanie o siódmej.'],
@@ -962,6 +919,21 @@ const GRAMMAR = [
     ['My dad ___ up at six.', 'gets', ['get'], 'Mój tata wstaje o szóstej.'],
     ['Ola ___ her homework in the afternoon.', 'does', ['do'], 'Ola odrabia lekcje po południu.'],
   ] },
+  { id: 'do', name: 'do / does', rule: 'Pytanie w Present Simple: <b>Do</b> I / you / we / they…? · <b>Does</b> he / she / it…?<br>Przeczenie: don\'t / doesn\'t. Po does i doesn\'t czasownik jest bez -s: Does she <b>like</b> milk? He doesn\'t <b>play</b>.', items: [
+    ['___ you like pizza?', 'Do', ['Does'], 'Czy lubisz pizzę?'],
+    ['___ your brother play the guitar?', 'Does', ['Do'], 'Czy twój brat gra na gitarze?'],
+    ['___ they live in Warsaw?', 'Do', ['Does'], 'Czy oni mieszkają w Warszawie?'],
+    ['___ Ola go to school by bike?', 'Does', ['Do'], 'Czy Ola jeździ do szkoły rowerem?'],
+    ['Does he ___ football?', 'like', ['likes'], 'Czy on lubi piłkę nożną?'],
+    ['Does your cat ___ milk?', 'drink', ['drinks'], 'Czy twój kot pije mleko?'],
+    ['My sister ___ like carrots.', "doesn't", ["don't"], 'Moja siostra nie lubi marchewki.'],
+    ['We ___ go to school on Sunday.', "don't", ["doesn't"], 'W niedzielę nie chodzimy do szkoły.'],
+    ["He doesn't ___ TV in the morning.", 'watch', ['watches'], 'On nie ogląda telewizji rano.'],
+    ['Where ___ your dad work?', 'does', ['do'], 'Gdzie pracuje twój tata?'],
+    ['What time ___ you get up?', 'do', ['does'], 'O której wstajesz?'],
+    ['Yes, I ___. (Do you like cats?)', 'do', ['does'], 'Tak (lubię koty).'],
+    ['No, she ___. (Does she swim?)', "doesn't", ["don't"], 'Nie (nie pływa).'],
+  ] },
   { id: 'ing', name: 'Present Continuous', rule: 'Teraz, w tej chwili: <b>am / is / are + -ing</b>. Zwykle + ing: play → playing.<br>Bez -e: dance → dancing, write → writing. Podwajamy: swim → swimming, run → running, sit → sitting.', items: [
     ['She is ___ now. (dance)', 'dancing', ['danceing'], 'Ona teraz tańczy.'],
     ['They are ___ in the sea. (swim)', 'swimming', ['swiming'], 'Oni pływają w morzu.'],
@@ -973,6 +945,104 @@ const GRAMMAR = [
     ['Tom is ___ on the chair. (sit)', 'sitting', ['siting'], 'Tomek siedzi na krześle.'],
     ["I'm ___ a book. (read)", 'reading', ['readding'], 'Czytam książkę.'],
     ['The dog ___ eating. (is / are)', 'is', ['are'], 'Pies je.'],
+  ] },
+  { id: 'which', name: 'Simple czy Continuous?', rule: '<b>Present Simple</b>: zwykle, często, codziennie – every day, usually, often, always, never, on Mondays.<br><b>Present Continuous</b>: teraz, w tej chwili – now, at the moment, right now, Look!, Listen!', items: [
+    ['I ___ to school every day.', 'go', ['am going'], 'Codziennie chodzę do szkoły.'],
+    ['Look! The baby ___.', 'is sleeping', ['sleeps'], 'Popatrz! Dziecko śpi.'],
+    ['She usually ___ tea for breakfast.', 'drinks', ['is drinking'], 'Ona zwykle pije herbatę na śniadanie.'],
+    ['Be quiet! Dad ___ on the phone.', 'is talking', ['talks'], 'Cicho! Tata rozmawia przez telefon.'],
+    ['Listen! Someone ___ the piano.', 'is playing', ['plays'], 'Posłuchaj! Ktoś gra na pianinie.'],
+    ['My grandma never ___ coffee.', 'drinks', ['is drinking'], 'Moja babcia nigdy nie pije kawy.'],
+    ['It ___ at the moment. Take an umbrella!', 'is raining', ['rains'], 'Teraz pada. Weź parasol!'],
+    ['Tom often ___ his bike in the park.', 'rides', ['is riding'], 'Tomek często jeździ rowerem w parku.'],
+    ["I can't talk now. I ___ my homework.", 'am doing', ['do'], 'Nie mogę teraz rozmawiać. Odrabiam lekcje.'],
+    ['They ___ football every Saturday.', 'play', ['are playing'], 'W każdą sobotę grają w piłkę.'],
+    ['Mum ___ dinner right now.', 'is cooking', ['cooks'], 'Mama właśnie gotuje obiad.'],
+    ['We always ___ our hands before lunch.', 'wash', ['are washing'], 'Zawsze myjemy ręce przed obiadem.'],
+  ] },
+  { id: 'was', name: 'was / were', rule: 'Przeszłość od am / is / are: <b>I / he / she / it</b> → was · <b>you / we / they</b> → were.<br>Przeczenie: wasn\'t, weren\'t. Pytanie: Was she…? Were you…?', items: [
+    ['I ___ at home yesterday.', 'was', ['were'], 'Wczoraj byłam w domu.'],
+    ['They ___ at the cinema last night.', 'were', ['was'], 'Wczoraj wieczorem byli w kinie.'],
+    ['The weather ___ sunny on Sunday.', 'was', ['were'], 'W niedzielę była słoneczna pogoda.'],
+    ['We ___ tired after the trip.', 'were', ['was'], 'Byliśmy zmęczeni po wycieczce.'],
+    ['My grandpa ___ a teacher.', 'was', ['were'], 'Mój dziadek był nauczycielem.'],
+    ['___ you at school on Monday?', 'Were', ['Was'], 'Czy byłeś w szkole w poniedziałek?'],
+    ['___ the film good?', 'Was', ['Were'], 'Czy film był dobry?'],
+    ['The shops ___ open on Sunday.', "weren't", ["wasn't"], 'W niedzielę sklepy nie były otwarte.'],
+    ['She ___ at the party. She was ill.', "wasn't", ["weren't"], 'Nie było jej na przyjęciu. Była chora.'],
+    ['Where ___ you yesterday?', 'were', ['was'], 'Gdzie byłeś wczoraj?'],
+    ['It ___ very cold last winter.', 'was', ['were'], 'Zeszłej zimy było bardzo zimno.'],
+    ['Last year I ___ nine. Now I am ten.', 'was', ['were'], 'W zeszłym roku miałam dziewięć lat. Teraz mam dziesięć.'],
+  ] },
+  { id: 'ed', name: 'Past Simple: -ed', rule: 'Przeszłość (yesterday, last week, ago): czasownik + <b>-ed</b>: play → played, watch → watched. Ta sama forma dla wszystkich osób.<br>Na końcu -e: tylko <b>-d</b> (like → liked) · spółgłoska + y → <b>-ied</b> (study → studied) · krótkie: stop → <b>stopped</b>.', items: [
+    ['Yesterday I ___ football. (play)', 'played', ['plaied', 'play'], 'Wczoraj grałam w piłkę.'],
+    ['She ___ TV last night. (watch)', 'watched', ['watch'], 'Wczoraj wieczorem oglądała telewizję.'],
+    ['We ___ the pizza. (like)', 'liked', ['likeed'], 'Pizza nam smakowała.'],
+    ['He ___ English for two hours. (study)', 'studied', ['studyed'], 'Uczył się angielskiego przez dwie godziny.'],
+    ['The bus ___ near the school. (stop)', 'stopped', ['stoped'], 'Autobus zatrzymał się koło szkoły.'],
+    ['Mum ___ the windows. (clean)', 'cleaned', ['cleanned'], 'Mama umyła okna.'],
+    ['I ___ my grandma last Sunday. (visit)', 'visited', ['visit'], 'W zeszłą niedzielę odwiedziłam babcię.'],
+    ['The baby ___ all night. (cry)', 'cried', ['cryed'], 'Dziecko płakało całą noc.'],
+    ['We ___ in the school show. (dance)', 'danced', ['danceed'], 'Tańczyliśmy na szkolnym przedstawieniu.'],
+    ['It ___ all day yesterday. (rain)', 'rained', ['rain'], 'Wczoraj padało cały dzień.'],
+    ['Two days ago I ___ a cake. (bake)', 'baked', ['bakeed', 'bake'], 'Dwa dni temu upiekłam ciasto.'],
+    ['They ___ to the park. (walk)', 'walked', ['walk'], 'Poszli pieszo do parku.'],
+  ] },
+  { id: 'irr', name: 'Past Simple: nieregularne', rule: 'Te czasowniki mają własną formę przeszłą, trzeba ją zapamiętać:<br>go → <b>went</b> · have → <b>had</b> · see → <b>saw</b> · eat → <b>ate</b> · come → <b>came</b> · do → <b>did</b> · get → <b>got</b> · make → <b>made</b> · take → <b>took</b> · buy → <b>bought</b> · swim → <b>swam</b> · drink → <b>drank</b> · write → <b>wrote</b>', items: [
+    ['Yesterday we ___ to the zoo. (go)', 'went', ['goed', 'go'], 'Wczoraj poszliśmy do zoo.'],
+    ['I ___ a big elephant there. (see)', 'saw', ['seed'], 'Widziałam tam wielkiego słonia.'],
+    ['She ___ an ice cream. (eat)', 'ate', ['eated'], 'Zjadła loda.'],
+    ['We ___ a great time. (have)', 'had', ['haved', 'have'], 'Świetnie się bawiliśmy.'],
+    ['Grandma ___ to our house on Sunday. (come)', 'came', ['comed'], 'Babcia przyszła do nas w niedzielę.'],
+    ['I ___ my homework after dinner. (do)', 'did', ['doed'], 'Odrobiłam lekcje po obiedzie.'],
+    ['Dad ___ a new car last month. (buy)', 'bought', ['buyed'], 'Tata kupił w zeszłym miesiącu nowy samochód.'],
+    ['Mum ___ a cake for my birthday. (make)', 'made', ['maked'], 'Mama zrobiła tort na moje urodziny.'],
+    ['He ___ a lot of photos. (take)', 'took', ['taked'], 'Zrobił dużo zdjęć.'],
+    ['We ___ in the lake. (swim)', 'swam', ['swimmed'], 'Pływaliśmy w jeziorze.'],
+    ['I ___ a present from my aunt. (get)', 'got', ['getted'], 'Dostałam prezent od cioci.'],
+    ['She ___ a letter to Santa. (write)', 'wrote', ['writed'], 'Napisała list do Mikołaja.'],
+    ['The cat ___ all the milk. (drink)', 'drank', ['drinked'], 'Kot wypił całe mleko.'],
+  ] },
+  { id: 'did', name: "did / didn't", rule: 'Pytanie w przeszłości: <b>Did</b> you…? · Przeczenie: <b>didn\'t</b>.<br>Po did i didn\'t czasownik wraca do zwykłej formy: I didn\'t <b>go</b> (nie: went). Did she <b>play</b>? (nie: played)', items: [
+    ['___ you go to the cinema yesterday?', 'Did', ['Do', 'Were'], 'Czy byłeś wczoraj w kinie?'],
+    ['Did she ___ the film?', 'like', ['liked'], 'Czy film jej się podobał?'],
+    ["I didn't ___ to school on Monday.", 'go', ['went'], 'W poniedziałek nie poszłam do szkoły.'],
+    ['Yesterday we ___ see the bear at the zoo.', "didn't", ["don't", "weren't"], 'Wczoraj nie widzieliśmy niedźwiedzia w zoo.'],
+    ['Did your dad ___ dinner?', 'make', ['made'], 'Czy twój tata zrobił obiad?'],
+    ["He didn't ___ his homework.", 'do', ['did'], 'Nie odrobił lekcji.'],
+    ['Yes, I ___. (Did you have fun?)', 'did', ['do'], 'Tak (bawiłam się dobrze).'],
+    ['No, they ___. (Did they win?)', "didn't", ["don't"], 'Nie (nie wygrali).'],
+    ['What ___ you eat for breakfast this morning?', 'did', ['do', 'were'], 'Co zjadłeś dziś rano na śniadanie?'],
+    ['Where did you ___ last summer?', 'go', ['went'], 'Gdzie byłeś zeszłego lata?'],
+    ['She ___ like the soup. It was too hot.', "didn't", ["doesn't"], 'Zupa jej nie smakowała. Była za gorąca.'],
+    ['Did they ___ the bus?', 'catch', ['caught'], 'Czy zdążyli na autobus?'],
+  ] },
+  { id: 'going', name: 'going to', rule: 'Plany na przyszłość (tomorrow, next week): <b>am / is / are + going to</b> + czasownik.<br>I\'m going to swim. · She\'s going to visit Grandma. · Are you going to play? · We aren\'t going to watch TV.', items: [
+    ['I ___ going to visit my aunt tomorrow.', 'am', ['is', 'are'], 'Jutro odwiedzę ciocię.'],
+    ['She ___ going to buy a new bike.', 'is', ['am', 'are'], 'Ona kupi nowy rower.'],
+    ['We ___ going to play tennis on Saturday.', 'are', ['is', 'am'], 'W sobotę zagramy w tenisa.'],
+    ['Tomorrow they are going to ___ a cake.', 'make', ['made', 'making'], 'Jutro zrobią ciasto.'],
+    ['Look at the clouds! It is going ___ rain.', 'to', ['for', 'at'], 'Popatrz na chmury! Będzie padać.'],
+    ['___ you going to watch the match?', 'Are', ['Is', 'Do'], 'Czy będziesz oglądać mecz?'],
+    ["He ___ going to eat that. He hates fish.", "isn't", ["aren't", "doesn't"], 'On tego nie zje. Nie znosi ryb.'],
+    ['Next summer we are going to ___ to the sea.', 'go', ['went', 'goes'], 'Następnego lata pojedziemy nad morze.'],
+    ['My dad ___ going to paint my room.', 'is', ['are', 'am'], 'Tata pomaluje mój pokój.'],
+    ["I'm not going ___ watch TV tonight.", 'to', ['for'], 'Dziś wieczorem nie będę oglądać telewizji.'],
+    ['What ___ you going to do at the weekend?', 'are', ['is', 'do'], 'Co będziesz robić w weekend?'],
+  ] },
+  { id: 'when', name: 'Który czas?', rule: 'Szukaj słówek-podpowiedzi:<br><b>every day, usually, often</b> → Present Simple (plays) · <b>now, Look!, Listen!</b> → Present Continuous (is playing)<br><b>yesterday, last week, ago</b> → Past Simple (played) · <b>tomorrow, next week</b> → going to (is going to play)', items: [
+    ['Tom ___ football every Saturday.', 'plays', ['played', 'is playing'], 'Tomek gra w piłkę w każdą sobotę.'],
+    ['Tom ___ football yesterday.', 'played', ['plays', 'is going to play'], 'Tomek grał wczoraj w piłkę.'],
+    ['Look! Tom ___ football now.', 'is playing', ['plays', 'played'], 'Popatrz! Tomek teraz gra w piłkę.'],
+    ['Tom ___ football tomorrow.', 'is going to play', ['played', 'plays'], 'Tomek zagra jutro w piłkę.'],
+    ['I ___ my grandma last weekend.', 'visited', ['visit', 'am visiting'], 'W zeszły weekend odwiedziłam babcię.'],
+    ['I ___ a new book tomorrow.', 'am going to buy', ['bought', 'buy'], 'Jutro kupię nową książkę.'],
+    ['She ___ her teeth every evening.', 'brushes', ['brushed', 'is going to brush'], 'Ona myje zęby co wieczór.'],
+    ['Two days ago we ___ to the cinema.', 'went', ['go', 'are going'], 'Dwa dni temu poszliśmy do kina.'],
+    ['Listen! The birds ___.', 'are singing', ['sang', 'sing'], 'Posłuchaj! Ptaki śpiewają.'],
+    ['My cousins ___ us next week.', 'are going to visit', ['visited', 'visit'], 'Kuzyni odwiedzą nas w przyszłym tygodniu.'],
+    ['Last summer I ___ in the sea.', 'swam', ['swim', 'am swimming'], 'Zeszłego lata pływałam w morzu.'],
+    ['My dad usually ___ coffee in the morning.', 'drinks', ['drank', 'is drinking'], 'Tata zwykle pije rano kawę.'],
   ] },
 ];
 
@@ -1383,19 +1453,67 @@ const FISZKI = (() => {
   return { setCat, cat: () => catOf(S.cat) };
 })();
 
-// ---------- grammar quiz ----------
-(() => {
-  const $ = id => document.getElementById(id);
-  const LS = 'angielski.gramatyka.v1';
+// ---------- sentence quiz: Gramatyka and Czasy, each with its own tab, sets and saved scores ----------
+function quiz({ tab, p, title, SETS, LS }) {
+  const panel = document.getElementById('tab-' + tab), $ = id => document.getElementById(p + id);
+  panel.innerHTML = `    <div class="layout">
+      <aside class="panel settings" aria-label="Ustawienia: ${title}">
+        <h2>${title}</h2>
+        <div class="field">
+          <span class="label">Co ćwiczę?</span>
+          <div class="seg" id="${p}set-seg"></div>
+          <p class="hint" id="${p}set-hint"></p>
+        </div>
+        <div class="field">
+          <span class="label">Ile zdań w rundzie?</span>
+          <div class="seg" id="${p}size-seg">
+            <button type="button" data-v="5">5</button>
+            <button type="button" data-v="10">10</button>
+            <button type="button" data-v="all">Wszystkie</button>
+          </div>
+        </div>
+        <div class="field">
+          <span class="label">Tłumaczenie po polsku</span>
+          <div class="seg" id="${p}pl-seg">
+            <button type="button" data-v="on">Pokaż</button>
+            <button type="button" data-v="off">Ukryj</button>
+          </div>
+        </div>
+        <div class="field">
+          <button class="btn primary" type="button" id="${p}new" style="flex:none;min-height:0;padding:6px 16px;font-size:1.2rem">Nowa runda ↻</button>
+        </div>
+      </aside>
+
+      <div class="stage">
+        <div class="stats">
+          <div class="stat ok"><b id="${p}ok">0</b><span>Dobrze</span></div>
+          <div class="stat bad"><b id="${p}bad">0</b><span>Jeszcze raz</span></div>
+          <div class="stat streak"><b id="${p}streak">0</b><span>Seria</span></div>
+          <div class="stat"><b id="${p}left">0</b><span>Zostało</span></div>
+        </div>
+        <div class="play" id="${p}play">
+          <details class="rule" id="${p}rule" open><summary>Ściąga: <span id="${p}rule-name"></span></summary><p id="${p}rule-body"></p></details>
+          <div class="qcard" id="${p}card" aria-live="polite">
+            <p class="qsent" id="${p}sent"></p>
+            <p class="pl" id="${p}pl"></p>
+            <p class="fb" id="${p}fb"></p>
+          </div>
+          <div class="actions opts" id="${p}opts"></div>
+          <p class="kbd-hint" id="${p}hint"></p>
+        </div>
+        <div class="panel summary hidden" id="${p}summary"></div>
+      </div>
+    </div>
+`;
   let store;
   try { store = JSON.parse(localStorage.getItem(LS)); } catch (e) {}
-  store = { settings: { set: 'be', size: '10', pl: 'on', ...(store && store.settings) }, best: (store && store.best) || {} };
+  store = { settings: { set: SETS[0].id, size: '10', pl: 'on', ...(store && store.settings) }, best: (store && store.best) || {} };
   const save = () => { try { localStorage.setItem(LS, JSON.stringify(store)); } catch (e) {} };
   const S = store.settings;
-  if (S.set !== 'all' && !GRAMMAR.some(g => g.id === S.set)) S.set = 'be';
+  if (S.set !== 'all' && !SETS.some(g => g.id === S.set)) S.set = SETS[0].id;
   const PRAISE = ['Brawo!', 'Super!', 'Świetnie!', 'Well done!', 'Great!', 'Tak jest!', 'Good job!'];
   const shuffle = a => { for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
-  const ITEMS = GRAMMAR.flatMap(g => g.items.map(([q, a, wrong, pl]) => ({ q, a, wrong, pl, set: g })));
+  const ITEMS = SETS.flatMap(g => g.items.map(([q, a, wrong, pl]) => ({ q, a, wrong, pl, set: g })));
   const spoken = it => it.q.replace(/\s*\(.*?\)/g, '').replace('___', it.a);
 
   let R = null, phase = 'question', timer = null;
@@ -1405,32 +1523,32 @@ const FISZKI = (() => {
     STARS && STARS.newSet();
     R = { queue: pool.slice(0, S.size === 'all' ? pool.length : +S.size).map(it => ({ it, retry: false })), ok: 0, bad: 0, streak: 0, best: 0,
       mistakes: new Set(), done: false, review: !!items };
-    $('g-summary').classList.add('hidden');
-    $('g-play').classList.remove('hidden');
+    $('summary').classList.add('hidden');
+    $('play').classList.remove('hidden');
     show();
   }
   const cur = () => R && R.queue[0];
   function show() {
     const c = cur(); phase = 'question';
     const it = c.it;
-    $('g-rule-body').innerHTML = it.set.rule;
-    $('g-rule-name').textContent = it.set.name;
-    $('g-sent').innerHTML = (c.retry ? '<span class="badge">Jeszcze raz</span>' : '') + it.q.replace('___', '<span class="gap" id="g-gap">___</span>').replace(/\((.*?)\)/, '<small>($1)</small>');
-    $('g-pl').textContent = it.pl; $('g-pl').hidden = S.pl !== 'on';
-    $('g-fb').textContent = '';
-    $('g-card').classList.remove('ok', 'bad');
+    $('rule-body').innerHTML = it.set.rule;
+    $('rule-name').textContent = it.set.name;
+    $('sent').innerHTML = (c.retry ? '<span class="badge">Jeszcze raz</span>' : '') + it.q.replace('___', '<span class="gap" id="' + p + 'gap">___</span>').replace(/\((.*?)\)/, '<small>($1)</small>');
+    $('pl').textContent = it.pl; $('pl').hidden = S.pl !== 'on';
+    $('fb').textContent = '';
+    $('card').classList.remove('ok', 'bad');
     const opts = shuffle([it.a, ...it.wrong]);
-    $('g-opts').innerHTML = '';
+    $('opts').innerHTML = '';
     opts.forEach((o, i) => {
       const b = document.createElement('button');
       b.type = 'button'; b.className = 'btn opt'; b.innerHTML = `<kbd>${i + 1}</kbd> ${o}`; b.dataset.v = o;
-      b.onclick = () => answer(o); $('g-opts').append(b);
+      b.onclick = () => answer(o); $('opts').append(b);
     });
-    $('g-hint').innerHTML = `Kliknij odpowiedź albo naciśnij ${opts.map((_, i) => `<kbd>${i + 1}</kbd>`).join(' ')}`;
+    $('hint').innerHTML = `Kliknij odpowiedź albo naciśnij ${opts.map((_, i) => `<kbd>${i + 1}</kbd>`).join(' ')}`;
     stats();
   }
   function stats() {
-    $('g-ok').textContent = R.ok; $('g-bad').textContent = R.bad; $('g-streak').textContent = R.streak; $('g-left').textContent = R.queue.length;
+    $('ok').textContent = R.ok; $('bad').textContent = R.bad; $('streak').textContent = R.streak; $('left').textContent = R.queue.length;
   }
   function answer(o) {
     if (phase !== 'question') return;
@@ -1440,14 +1558,14 @@ const FISZKI = (() => {
     if (STARS) { if (!ok) STARS.wrong(); else if (c.retry || R.review) STARS.retry(); else STARS.correct(); }
     if (ok) { R.streak++; R.best = Math.max(R.best, R.streak); if (R.streak % 5 === 0) confetti(50); }
     else { R.streak = 0; R.mistakes.add(it); }
-    $('g-gap').textContent = it.a; $('g-gap').classList.add('ok'); // the gap always shows the right answer
-    $('g-card').classList.add(ok ? 'ok' : 'bad');
-    $('g-opts').querySelectorAll('button').forEach(b => { b.disabled = true; if (b.dataset.v === it.a) b.classList.add('ok'); else if (b.dataset.v === o) b.classList.add('bad'); });
-    $('g-fb').textContent = ok ? PRAISE[Math.floor(Math.random() * PRAISE.length)] : 'Popatrz na ściągę. Wróci za chwilę!';
-    if (!ok) { $('g-rule').open = true; $('g-card').classList.add('shake'); setTimeout(() => $('g-card').classList.remove('shake'), 450); }
+    $('gap').textContent = it.a; $('gap').classList.add('ok'); // the gap always shows the right answer
+    $('card').classList.add(ok ? 'ok' : 'bad');
+    $('opts').querySelectorAll('button').forEach(b => { b.disabled = true; if (b.dataset.v === it.a) b.classList.add('ok'); else if (b.dataset.v === o) b.classList.add('bad'); });
+    $('fb').textContent = ok ? PRAISE[Math.floor(Math.random() * PRAISE.length)] : 'Popatrz na ściągę. Wróci za chwilę!';
+    if (!ok) { $('rule').open = true; $('card').classList.add('shake'); setTimeout(() => $('card').classList.remove('shake'), 450); }
     speech.say(spoken(it));
     stats();
-    $('g-hint').innerHTML = '<kbd>Enter</kbd> dalej';
+    $('hint').innerHTML = '<kbd>Enter</kbd> dalej';
     timer = setTimeout(next, ok ? 1500 : 3500);
   }
   function next() {
@@ -1465,7 +1583,7 @@ const FISZKI = (() => {
     if (!R.review) { store.best[S.set] = Math.max(store.best[S.set] || 0, pct); save(); renderSettings(); }
     const stars = pct >= 90 ? 3 : pct >= 70 ? 2 : pct >= 40 ? 1 : 0;
     const title = pct === 100 ? 'Perfect!' : pct >= 90 ? 'Brawo! Świetna robota!' : pct >= 70 ? 'Bardzo dobrze!' : pct >= 40 ? 'Nieźle, ćwiczymy dalej!' : 'Spróbuj jeszcze raz, będzie lepiej!';
-    const el = $('g-summary'), mistakes = [...R.mistakes];
+    const el = $('summary'), mistakes = [...R.mistakes];
     el.innerHTML = `<h2>${title}</h2>
       <div class="stars">${[0, 1, 2].map(i => `<span class="${i < stars ? '' : 'off'}">★</span>`).join('')}</div>
       <div class="big-score">${R.ok} z ${first} od razu dobrze · najdłuższa seria: ${R.best}</div>
@@ -1476,32 +1594,34 @@ const FISZKI = (() => {
     const mk = (l, cls, fn) => { const b = document.createElement('button'); b.type = 'button'; b.className = 'btn ' + cls; b.textContent = l; b.onclick = fn; return b; };
     if (mistakes.length) a.append(mk('Powtórz trudne', 'bad', () => newRound(shuffle(mistakes))));
     a.append(mk('Nowa runda ↻', 'primary', () => newRound()));
-    $('g-play').classList.add('hidden'); el.classList.remove('hidden');
+    $('play').classList.add('hidden'); el.classList.remove('hidden');
     if (stars >= 2) confetti(stars === 3 ? 160 : 80);
   }
 
   document.addEventListener('keydown', e => {
-    if ($('tab-gramatyka').hidden || e.ctrlKey || e.metaKey || e.altKey) return;
+    if (panel.hidden || e.ctrlKey || e.metaKey || e.altKey) return;
     if (phase === 'summary') { if (e.key === 'Enter') newRound(); return; }
-    if (phase === 'question' && /^[1-3]$/.test(e.key)) { const b = $('g-opts').querySelectorAll('button')[+e.key - 1]; if (b) b.click(); }
+    if (phase === 'question' && /^[1-3]$/.test(e.key)) { const b = $('opts').querySelectorAll('button')[+e.key - 1]; if (b) b.click(); }
     else if (e.key === 'Enter' && (phase === 'ok' || phase === 'bad')) { e.preventDefault(); next(); }
   });
 
-  $('g-set-seg').innerHTML = [...GRAMMAR.map(g => [g.id, g.name]), ['all', 'Wszystko']].map(([v, l]) => `<button type="button" data-v="${v}">${l}</button>`).join('');
-  const segs = { 'g-set-seg': 'set', 'g-size-seg': 'size', 'g-pl-seg': 'pl' };
+  $('set-seg').innerHTML = [...SETS.map(g => [g.id, g.name]), ['all', 'Wszystko']].map(([v, l]) => `<button type="button" data-v="${v}">${l}</button>`).join('');
+  const segs = { 'set-seg': 'set', 'size-seg': 'size', 'pl-seg': 'pl' };
   function renderSettings() {
     for (const [id, k] of Object.entries(segs)) $(id).querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.v === S[k])));
-    const n = S.set === 'all' ? ITEMS.length : GRAMMAR.find(g => g.id === S.set).items.length, best = store.best[S.set];
-    $('g-set-hint').textContent = `${n} zdań` + (best != null ? ` · najlepszy wynik: ${best}%` : '');
+    const n = S.set === 'all' ? ITEMS.length : SETS.find(g => g.id === S.set).items.length, best = store.best[S.set];
+    $('set-hint').textContent = `${n} zdań` + (best != null ? ` · najlepszy wynik: ${best}%` : '');
   }
   for (const [id, k] of Object.entries(segs)) $(id).querySelectorAll('button').forEach(b => b.onclick = () => {
     S[k] = b.dataset.v; save(); renderSettings();
-    if (k === 'pl') $('g-pl').hidden = S.pl !== 'on'; else newRound();
+    if (k === 'pl') $('pl').hidden = S.pl !== 'on'; else newRound();
   });
-  $('g-new').onclick = () => newRound();
+  $('new').onclick = () => newRound();
   renderSettings();
   newRound();
-})();
+}
+quiz({ tab: 'gramatyka', p: 'g-', title: 'Gramatyka', SETS: GRAMMAR, LS: 'angielski.gramatyka.v1' });
+quiz({ tab: 'czasy', p: 'c-', title: 'Czasy', SETS: TENSES, LS: 'angielski.czasy.v1' });
 
 // ---------- menu (burger) ----------
 (() => {
