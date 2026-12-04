@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Angielski – fiszki dla dzieci</title>
-<meta name="version" content="2.0">
-<meta name="description" content="Angielski – fiszki z obrazkami i wymową dla dzieci z klas 1–3: zwierzęta, szkoła, kolory, liczby, rodzina, części ciała, ubrania, jedzenie, zabawki, pogoda, przymiotniki i to be.">
+<meta name="version" content="2.1">
+<meta name="description" content="Angielski – fiszki z obrazkami i wymową dla dzieci z klas 1–4: słówka z obrazkami, pisanie i dyktando, gramatyka (am/is/are, has got, can, there is, Present Simple).">
 <meta name="theme-color" content="#2c5440">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
@@ -113,6 +113,8 @@ main{padding:12px 0 28px}
 .seg button[aria-pressed="true"]{color:var(--chalk);border-color:var(--yellow)}
 .seg button:nth-child(even)[aria-pressed="true"]{border-radius:46% 55% 47% 52%}
 .hint{font-size:1rem;color:var(--chalk-soft);margin:6px 0 0}
+.seg-group{flex-basis:100%;font-size:.95rem;color:var(--yellow);opacity:.8;margin-top:6px}
+.seg-group:first-child{margin-top:0}
 
 /* ---------- stage ---------- */
 .stage{display:flex;flex-direction:column;gap:12px;min-width:0}
@@ -178,6 +180,45 @@ kbd{font-family:inherit;border:1.5px solid var(--chalk-soft);border-bottom-width
 .shake{animation:shake .4s}
 @keyframes shake{25%{transform:translateX(-8px)}50%{transform:translateX(7px)}75%{transform:translateX(-4px)}}
 
+/* ---------- Napisz / Dyktando ---------- */
+.card.writing .front{gap:8px}
+.card.writing .front .photo{height:min(46%,calc((100vw - 60px) * .75 + 18px))}
+.card.writing .back .photo{height:34%}
+.card.writing .say.big{width:96px;height:96px}
+.write{display:flex;gap:8px;width:100%;max-width:440px}
+.write input{flex:1;min-width:0;font:inherit;font-size:1.6rem;color:var(--chalk);background:rgba(0,0,0,.2);border:2.5px solid var(--chalk);border-radius:10px 8px 12px 9px;padding:4px 12px}
+.write input::placeholder{color:var(--chalk-dim);font-size:1.15rem}
+.write input:focus{outline:none;border-color:var(--yellow)}
+.write .btn{flex:none;min-height:0;padding:4px 14px;font-size:1.2rem}
+.hint-line{margin:0;font-size:1.4rem;color:var(--yellow);min-height:1.3em;white-space:pre-wrap;text-align:center}
+.typed{margin:0;font-size:1.25rem;text-align:center}
+.typed:empty{display:none}
+.typed s{color:var(--pink);text-decoration:line-through 2px}
+.typed ins{color:var(--yellow);text-decoration:none}
+.typed b{font-weight:400;color:var(--yellow)}
+
+/* ---------- grammar ---------- */
+.rule{width:100%;max-width:640px;border:2px dashed var(--yellow);border-radius:10px 13px 9px 12px;padding:6px 14px;color:var(--chalk-soft)}
+.rule summary{cursor:pointer;color:var(--yellow);font-size:1.1rem}
+.rule p{margin:6px 0 4px;font-size:1.1rem;line-height:1.4}
+.rule b{font-weight:400;color:var(--chalk)}
+.qcard{position:relative;width:100%;max-width:640px;min-height:clamp(220px,34svh,320px);border:2px dashed var(--chalk-dim);border-radius:14px 10px 16px 11px;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;padding:30px 16px 14px;text-align:center}
+.qcard.ok{border-color:var(--green)} .qcard.bad{border-color:var(--pink)}
+.qcard.ok .fb{color:var(--green)} .qcard.bad .fb{color:var(--pink)}
+.qsent{margin:0;font-size:clamp(1.8rem,7vw,2.7rem);line-height:1.25;text-shadow:0 0 1px rgba(244,241,230,.5)}
+.qsent small{font-size:.55em;color:var(--chalk-soft)}
+.gap{display:inline-block;min-width:3ch;padding:0 6px;border-bottom:3px solid var(--yellow);color:var(--yellow)}
+.gap.ok{color:var(--green);border-color:var(--green)} .gap.bad{color:var(--pink);border-color:var(--pink)}
+.opts{flex-wrap:wrap;max-width:640px}
+.opts .btn{max-width:none;flex:1 1 140px}
+.opts .btn kbd{font-size:.8em;margin-right:4px;color:var(--chalk-soft)}
+.opts .btn.ok{border-color:var(--green);color:var(--green)} .opts .btn.bad{border-color:var(--pink);color:var(--pink)}
+.opts .btn:disabled{cursor:default}
+.g-mistakes{list-style:none;padding:0;margin:0 0 8px;display:flex;flex-direction:column;gap:4px}
+.g-mistakes .link{color:var(--pink);font-size:1.15rem}
+@media (hover:none){.opts .btn kbd{display:none}}
+
 /* ---------- summary ---------- */
 .summary{text-align:center;padding:26px 16px;display:flex;flex-direction:column;align-items:center;gap:8px}
 .summary h2{font-size:2.2rem;font-weight:400;margin:0;color:var(--chalk)}
@@ -238,7 +279,7 @@ footer{color:var(--chalk-soft);text-align:center;font-size:1rem;padding:8px 14px
 
 <header class="top">
   <div class="wrap">
-    <div class="brand chalk"><span class="logo">Ab</span>Angielski<span class="ver" title="Wersja 2.0">2.0</span></div>
+    <div class="brand chalk"><span class="logo">Ab</span>Angielski<span class="ver" title="Wersja 2.1">2.1</span></div>
     <span class="wallet" id="wallet"></span>
     <button class="menu-btn" id="menu-btn" type="button" aria-haspopup="true" aria-expanded="false" aria-controls="menu">
       <span class="menu-title" id="menu-title"></span>
@@ -246,6 +287,7 @@ footer{color:var(--chalk-soft);text-align:center;font-size:1rem;padding:8px 14px
     </button>
     <nav class="menu" id="menu" hidden aria-label="Moduły">
       <button class="menu-item" type="button" data-tab="fiszki"><b>Fiszki</b><span>Zdjęcie, słówko i wymowa</span></button>
+      <button class="menu-item" type="button" data-tab="gramatyka"><b>Gramatyka</b><span>Zdania z luką: am / is / are, has got, can…</span></button>
       <a class="menu-item" href="/naukagry/"><b>Gry ★</b><span>Wydaj gwiazdki na gry</span></a>
     </nav>
   </div>
@@ -266,11 +308,13 @@ footer{color:var(--chalk-soft);text-align:center;font-size:1rem;padding:8px 14px
         </div>
         <p class="hint" id="topic-hint" style="margin:-8px 0 16px"></p>
         <div class="field">
-          <span class="label">Co widzę na fiszce?</span>
+          <span class="label">Jak ćwiczę?</span>
           <div class="seg" id="mode-seg">
-            <button type="button" data-v="pic">Zdjęcie</button>
+            <button type="button" data-v="pic">Obrazek</button>
             <button type="button" data-v="word">Słówko</button>
             <button type="button" data-v="listen">Posłuchaj</button>
+            <button type="button" data-v="write">Napisz</button>
+            <button type="button" data-v="dict">Dyktando</button>
           </div>
         </div>
         <div class="field">
@@ -341,10 +385,60 @@ footer{color:var(--chalk-soft);text-align:center;font-size:1rem;padding:8px 14px
       </div>
     </section>
   </section>
+  <section id="tab-gramatyka" class="tabpanel" aria-label="Gramatyka" hidden>
+    <div class="layout">
+      <aside class="panel settings" aria-label="Ustawienia gramatyki">
+        <h2>Gramatyka</h2>
+        <div class="field">
+          <span class="label">Co ćwiczę?</span>
+          <div class="seg" id="g-set-seg"></div>
+          <p class="hint" id="g-set-hint"></p>
+        </div>
+        <div class="field">
+          <span class="label">Ile zdań w rundzie?</span>
+          <div class="seg" id="g-size-seg">
+            <button type="button" data-v="5">5</button>
+            <button type="button" data-v="10">10</button>
+            <button type="button" data-v="all">Wszystkie</button>
+          </div>
+        </div>
+        <div class="field">
+          <span class="label">Tłumaczenie po polsku</span>
+          <div class="seg" id="g-pl-seg">
+            <button type="button" data-v="on">Pokaż</button>
+            <button type="button" data-v="off">Ukryj</button>
+          </div>
+        </div>
+        <div class="field">
+          <button class="btn primary" type="button" id="g-new" style="flex:none;min-height:0;padding:6px 16px;font-size:1.2rem">Nowa runda ↻</button>
+        </div>
+      </aside>
+
+      <div class="stage">
+        <div class="stats">
+          <div class="stat ok"><b id="g-ok">0</b><span>Dobrze</span></div>
+          <div class="stat bad"><b id="g-bad">0</b><span>Jeszcze raz</span></div>
+          <div class="stat streak"><b id="g-streak">0</b><span>Seria</span></div>
+          <div class="stat"><b id="g-left">0</b><span>Zostało</span></div>
+        </div>
+        <div class="play" id="g-play">
+          <details class="rule" id="g-rule" open><summary>Ściąga: <span id="g-rule-name"></span></summary><p id="g-rule-body"></p></details>
+          <div class="qcard" id="g-card" aria-live="polite">
+            <p class="qsent" id="g-sent"></p>
+            <p class="pl" id="g-pl"></p>
+            <p class="fb" id="g-fb"></p>
+          </div>
+          <div class="actions opts" id="g-opts"></div>
+          <p class="kbd-hint" id="g-hint"></p>
+        </div>
+        <div class="panel summary hidden" id="g-summary"></div>
+      </div>
+    </div>
+  </section>
 </main>
 
 <footer>
-  Angielski 2.0 · kliknij obrazek w „Moich słówkach”, żeby usłyszeć słowo · postęp zapisuje się w tej przeglądarce
+  Angielski 2.1 · kliknij obrazek w „Moich słówkach”, żeby usłyszeć słowo · postęp zapisuje się w tej przeglądarce
   <div id="sum-slot"></div>
   <details class="credits">
     <summary>Zdjęcia i ilustracje (autorzy i licencje)</summary>
@@ -363,30 +457,52 @@ if (window.Skarbonka && Skarbonka.mountSummaryButton) Skarbonka.mountSummaryButt
 // ---------- word list ----------
 // Categories follow the usual grade 1-3 course books (podstawa programowa, I etap). Each category has one or more topics.
 // ask: what the card asks in each mode (pic / word / listen); missing keys use ASK below.
-const ASK = { pic: 'Jak to jest po angielsku?', word: 'Co to znaczy? Powiedz po polsku.', listen: 'Posłuchaj. Co to jest?' };
+const ASK = { pic: 'Jak to jest po angielsku?', word: 'Co to znaczy? Powiedz po polsku.', listen: 'Posłuchaj. Co to jest?',
+  write: 'Napisz po angielsku', dict: 'Posłuchaj i napisz' };
 const CATS = [
-  { id: 'animals', name: 'Zwierzęta', en: 'Animals', ask: { word: 'Co to jest? Powiedz po polsku.', listen: 'Posłuchaj. Co to za zwierzątko?' },
+  { level: 1, id: 'animals', name: 'Zwierzęta', en: 'Animals', ask: { word: 'Co to jest? Powiedz po polsku.', listen: 'Posłuchaj. Co to za zwierzątko?' },
     topics: [{ id: 'farm', name: 'Na farmie', en: 'Farm animals' }, { id: 'baby', name: 'Małe zwierzątka', en: 'Baby animals' }] },
-  { id: 'school', name: 'Szkoła', en: 'School', ask: { word: 'Co to jest? Powiedz po polsku.' },
+  { level: 1, id: 'school', name: 'Szkoła', en: 'School', ask: { word: 'Co to jest? Powiedz po polsku.' },
     topics: [{ id: 'school', name: 'W szkole', en: 'At school' }] },
-  { id: 'colours', name: 'Kolory', en: 'Colours', ask: { pic: 'Jaki to kolor po angielsku?', listen: 'Posłuchaj. Jaki to kolor?' },
+  { level: 1, id: 'colours', name: 'Kolory', en: 'Colours', ask: { pic: 'Jaki to kolor po angielsku?', listen: 'Posłuchaj. Jaki to kolor?' },
     topics: [{ id: 'colours', name: 'Kolory', en: 'Colours' }] },
-  { id: 'numbers', name: 'Liczby', en: 'Numbers', ask: { pic: 'Jaka to liczba po angielsku?', listen: 'Posłuchaj. Jaka to liczba?' },
+  { level: 1, id: 'numbers', name: 'Liczby', en: 'Numbers', ask: { pic: 'Jaka to liczba po angielsku?', listen: 'Posłuchaj. Jaka to liczba?' },
     topics: [{ id: 'n10', name: '1–10', en: 'Numbers 1–10' }, { id: 'n20', name: '11–20', en: 'Numbers 11–20' }] },
-  { id: 'family', name: 'Rodzina', en: 'Family', ask: { pic: 'Kto to? Powiedz po angielsku.', listen: 'Posłuchaj. Kto to?' },
+  { level: 1, id: 'family', name: 'Rodzina', en: 'Family', ask: { pic: 'Kto to? Powiedz po angielsku.', listen: 'Posłuchaj. Kto to?' },
     topics: [{ id: 'family', name: 'Moja rodzina', en: 'My family' }] },
-  { id: 'body', name: 'Części ciała', en: 'My body', topics: [{ id: 'body', name: 'Części ciała', en: 'My body' }] },
-  { id: 'clothes', name: 'Ubrania', en: 'Clothes', topics: [{ id: 'clothes', name: 'Ubrania', en: 'Clothes' }] },
-  { id: 'food', name: 'Jedzenie', en: 'Food',
+  { level: 1, id: 'body', name: 'Części ciała', en: 'My body', topics: [{ id: 'body', name: 'Części ciała', en: 'My body' }] },
+  { level: 1, id: 'clothes', name: 'Ubrania', en: 'Clothes', topics: [{ id: 'clothes', name: 'Ubrania', en: 'Clothes' }] },
+  { level: 1, id: 'food', name: 'Jedzenie', en: 'Food',
     topics: [{ id: 'fruit', name: 'Owoce i warzywa', en: 'Fruit and vegetables' }, { id: 'meals', name: 'Na talerzu', en: 'Food and drinks' }] },
-  { id: 'toys', name: 'Zabawki', en: 'Toys', topics: [{ id: 'toys', name: 'Zabawki', en: 'Toys' }] },
-  { id: 'weather', name: 'Pogoda', en: 'Weather', ask: { pic: 'Jaka pogoda? Powiedz po angielsku.' },
+  { level: 1, id: 'toys', name: 'Zabawki', en: 'Toys', topics: [{ id: 'toys', name: 'Zabawki', en: 'Toys' }] },
+  { level: 1, id: 'weather', name: 'Pogoda', en: 'Weather', ask: { pic: 'Jaka pogoda? Powiedz po angielsku.' },
     topics: [{ id: 'weather', name: 'Pogoda', en: 'Weather' }, { id: 'seasons', name: 'Pory roku', en: 'Seasons' }] },
-  { id: 'adj', name: 'Jaki? Jaka?', en: 'Adjectives', ask: { pic: 'Jaki jest? Powiedz po angielsku.' },
+  { level: 1, id: 'adj', name: 'Jaki? Jaka?', en: 'Adjectives', ask: { pic: 'Jaki jest? Powiedz po angielsku.' },
     topics: [{ id: 'opposites', name: 'Przeciwieństwa', en: 'Opposites' }, { id: 'feelings', name: 'Jak się czujesz?', en: 'Feelings' }] },
-  { id: 'tobe', name: 'I am, you are', en: 'to be', ask: { pic: 'Kto? Powiedz z am, is albo are.' },
+  { level: 1, id: 'tobe', name: 'I am, you are', en: 'to be', ask: { pic: 'Kto? Powiedz z am, is albo are.' },
     topics: [{ id: 'tobe', name: 'Ja jestem, ty jesteś…', en: 'I am, you are…' }] },
+  // ---------- klasa 4 ----------
+  { level: 4, id: 'home', name: 'Dom', en: 'My home', topics: [{ id: 'rooms', name: 'Dom i pokoje', en: 'Rooms' }, { id: 'things', name: 'W domu', en: 'Things at home' }] },
+  { level: 4, id: 'day', name: 'Mój dzień', en: 'My day', ask: { pic: 'Co robisz? Powiedz po angielsku.' },
+    topics: [{ id: 'routine', name: 'Codzienne czynności', en: 'Daily routine' }] },
+  { level: 4, id: 'time', name: 'Dni, miesiące, godziny', en: 'Time', ask: { pic: 'Jak to powiesz po angielsku?' },
+    topics: [{ id: 'days', name: 'Dni tygodnia', en: 'Days of the week' }, { id: 'months', name: 'Miesiące', en: 'Months' }, { id: 'clock', name: 'Która godzina?', en: 'What time is it?' }] },
+  { level: 4, id: 'subjects', name: 'Przedmioty szkolne', en: 'School subjects', ask: { pic: 'Jaka to lekcja? Powiedz po angielsku.' },
+    topics: [{ id: 'subjects', name: 'Przedmioty szkolne', en: 'School subjects' }] },
+  { level: 4, id: 'sport', name: 'Sport i hobby', en: 'Sport and hobbies', ask: { pic: 'Co umiesz robić? Powiedz po angielsku.' },
+    topics: [{ id: 'sport', name: 'Sport i hobby', en: 'Sport and hobbies' }] },
+  { level: 4, id: 'jobs', name: 'Zawody', en: 'Jobs', ask: { pic: 'Kto to? Powiedz po angielsku.', listen: 'Posłuchaj. Kto to?' },
+    topics: [{ id: 'jobs', name: 'Zawody', en: 'Jobs' }] },
+  { level: 4, id: 'town', name: 'Miasto i transport', en: 'Town', topics: [{ id: 'places', name: 'W mieście', en: 'In town' }, { id: 'transport', name: 'Transport', en: 'Transport' }] },
+  { level: 4, id: 'look', name: 'Wygląd i charakter', en: 'People', ask: { pic: 'Jaki jest? Powiedz po angielsku.' },
+    topics: [{ id: 'looks', name: 'Wygląd', en: 'Appearance' }, { id: 'character', name: 'Charakter', en: 'Character' }] },
+  { level: 4, id: 'health', name: 'Zdrowie', en: 'Health', ask: { pic: 'Co dolega? Powiedz po angielsku.' }, topics: [{ id: 'health', name: 'Zdrowie', en: 'Health' }] },
+  { level: 4, id: 'wild', name: 'Dzikie zwierzęta', en: 'Wild animals', ask: { word: 'Co to za zwierzę? Powiedz po polsku.', listen: 'Posłuchaj. Co to za zwierzę?' },
+    topics: [{ id: 'wild', name: 'Dzikie zwierzęta', en: 'Wild animals' }] },
+  { level: 4, id: 'hundred', name: 'Liczby do 100', en: 'Numbers to 100', ask: { pic: 'Jaka to liczba po angielsku?', listen: 'Posłuchaj. Jaka to liczba?' },
+    topics: [{ id: 'hundred', name: 'Liczby do 100', en: 'Numbers to 100' }] },
 ];
+const LEVELS = [[1, 'Klasy 1–3'], [4, 'Klasa 4']];
 const TOPICS = CATS.flatMap(c => c.topics.map(t => ({ ...t, cat: c.id })));
 const NUM_PL = ['jeden', 'dwa', 'trzy', 'cztery', 'pięć', 'sześć', 'siedem', 'osiem', 'dziewięć', 'dziesięć', 'jedenaście', 'dwanaście',
   'trzynaście', 'czternaście', 'piętnaście', 'szesnaście', 'siedemnaście', 'osiemnaście', 'dziewiętnaście', 'dwadzieścia'];
@@ -536,9 +652,325 @@ const WORDS = [
   { en: 'it is', id: 'it-is', pl: 'ono jest (to jest)', topic: 'tobe', say: "It is a dog. It's a dog." },
   { en: 'we are', id: 'we-are', pl: 'my jesteśmy', topic: 'tobe', say: "We are friends. We're friends." },
   { en: 'they are', id: 'they-are', pl: 'oni są (one są)', topic: 'tobe', say: "They are happy. They're happy." },
+  // ---------- klasa 4 ----------
+  { en: 'house', pl: 'dom', topic: 'rooms', say: 'I live in a house.' },
+  { en: 'flat', pl: 'mieszkanie', topic: 'rooms', say: 'I live in a flat.' },
+  { en: 'living room', id: 'living-room', pl: 'salon', topic: 'rooms', say: 'We watch TV in the living room.' },
+  { en: 'kitchen', pl: 'kuchnia', topic: 'rooms', say: 'Mum is cooking in the kitchen.' },
+  { en: 'bedroom', pl: 'sypialnia', topic: 'rooms', say: "There's a big bed in my bedroom." },
+  { en: 'bathroom', pl: 'łazienka', topic: 'rooms', say: "There's a bath in the bathroom." },
+  { en: 'garden', pl: 'ogród', topic: 'rooms', say: 'There are flowers in the garden.' },
+  { en: 'door', pl: 'drzwi', topic: 'things', say: 'Close the door, please.' },
+  { en: 'window', pl: 'okno', topic: 'things', say: 'Open the window, please.' },
+  { en: 'mirror', pl: 'lustro', topic: 'things', say: "There's a mirror in the bathroom." },
+  { en: 'TV', id: 'tv', pl: 'telewizor', topic: 'things', say: "There's a TV in the living room." },
+  { en: 'shower', pl: 'prysznic', topic: 'things', say: "There's a shower in the bathroom." },
+  { en: 'toilet', pl: 'toaleta', topic: 'things', say: "Where's the toilet?" },
+
+  { en: 'get up', id: 'get-up', pl: 'wstawać', topic: 'routine', say: "I get up at seven o'clock." },
+  { en: 'have a shower', id: 'have-a-shower', pl: 'brać prysznic', topic: 'routine', say: 'I have a shower in the morning.' },
+  { en: 'brush my teeth', id: 'brush-teeth', pl: 'myć zęby', topic: 'routine', say: 'I brush my teeth after breakfast.' },
+  { en: 'get dressed', id: 'get-dressed', pl: 'ubierać się', topic: 'routine', say: 'I get dressed in my bedroom.' },
+  { en: 'have breakfast', id: 'have-breakfast', pl: 'jeść śniadanie', topic: 'routine', say: 'I have breakfast at half past seven.' },
+  { en: 'go to school', id: 'go-to-school', pl: 'iść do szkoły', topic: 'routine', say: "I go to school at eight o'clock." },
+  { en: 'have lunch', id: 'have-lunch', pl: 'jeść obiad', topic: 'routine', say: 'I have lunch at school.' },
+  { en: 'do my homework', id: 'do-homework', pl: 'odrabiać lekcje', topic: 'routine', say: 'I do my homework in the afternoon.' },
+  { en: 'play computer games', id: 'play-games', pl: 'grać w gry komputerowe', topic: 'routine', say: 'I play computer games at the weekend.' },
+  { en: 'watch TV', id: 'watch-tv', pl: 'oglądać telewizję', topic: 'routine', say: 'I watch TV in the evening.' },
+  { en: 'read a book', id: 'read-a-book', pl: 'czytać książkę', topic: 'routine', say: 'I read a book in bed.' },
+  { en: 'go to bed', id: 'go-to-bed', pl: 'iść spać', topic: 'routine', say: "I go to bed at nine o'clock." },
+
+  { en: 'Monday', id: 'monday', pl: 'poniedziałek', topic: 'days', say: "I've got English on Monday." },
+  { en: 'Tuesday', id: 'tuesday', pl: 'wtorek', topic: 'days', say: "I've got PE on Tuesday." },
+  { en: 'Wednesday', id: 'wednesday', pl: 'środa', topic: 'days', say: 'I play football on Wednesday.' },
+  { en: 'Thursday', id: 'thursday', pl: 'czwartek', topic: 'days', say: "I've got maths on Thursday." },
+  { en: 'Friday', id: 'friday', pl: 'piątek', topic: 'days', say: 'I love Friday!' },
+  { en: 'Saturday', id: 'saturday', pl: 'sobota', topic: 'days', say: "I don't go to school on Saturday." },
+  { en: 'Sunday', id: 'sunday', pl: 'niedziela', topic: 'days', say: 'I visit my grandma on Sunday.' },
+  { en: 'January', id: 'january', pl: 'styczeń', topic: 'months', say: "It's cold in January." },
+  { en: 'February', id: 'february', pl: 'luty', topic: 'months', say: 'February is a short month.' },
+  { en: 'March', id: 'march', pl: 'marzec', topic: 'months', say: 'Spring starts in March.' },
+  { en: 'April', id: 'april', pl: 'kwiecień', topic: 'months', say: 'Easter is in April.' },
+  { en: 'May', id: 'may', pl: 'maj', topic: 'months', say: 'Flowers are beautiful in May.' },
+  { en: 'June', id: 'june', pl: 'czerwiec', topic: 'months', say: 'School ends in June.' },
+  { en: 'July', id: 'july', pl: 'lipiec', topic: 'months', say: 'We go on holiday in July.' },
+  { en: 'August', id: 'august', pl: 'sierpień', topic: 'months', say: "It's hot in August." },
+  { en: 'September', id: 'september', pl: 'wrzesień', topic: 'months', say: 'School starts in September.' },
+  { en: 'October', id: 'october', pl: 'październik', topic: 'months', say: 'The leaves are orange in October.' },
+  { en: 'November', id: 'november', pl: 'listopad', topic: 'months', say: "It's rainy in November." },
+  { en: 'December', id: 'december', pl: 'grudzień', topic: 'months', say: 'Christmas is in December.' },
+  { en: "seven o'clock", id: 'seven-oclock', pl: 'siódma (7:00)', topic: 'clock', say: "It's seven o'clock." },
+  { en: "twelve o'clock", id: 'twelve-oclock', pl: 'dwunasta (12:00)', topic: 'clock', say: "It's twelve o'clock." },
+  { en: 'half past two', id: 'half-past-two', pl: 'wpół do trzeciej (2:30)', topic: 'clock', say: "It's half past two." },
+  { en: 'half past six', id: 'half-past-six', pl: 'wpół do siódmej (6:30)', topic: 'clock', say: "It's half past six." },
+  { en: 'quarter past nine', id: 'quarter-past-nine', pl: 'kwadrans po dziewiątej (9:15)', topic: 'clock', say: "It's quarter past nine." },
+  { en: 'quarter past eleven', id: 'quarter-past-eleven', pl: 'kwadrans po jedenastej (11:15)', topic: 'clock', say: "It's quarter past eleven." },
+  { en: 'quarter to four', id: 'quarter-to-four', pl: 'za kwadrans czwarta (3:45)', topic: 'clock', say: "It's quarter to four." },
+  { en: 'quarter to eight', id: 'quarter-to-eight', pl: 'za kwadrans ósma (7:45)', topic: 'clock', say: "It's quarter to eight." },
+
+  { en: 'maths', pl: 'matematyka', topic: 'subjects', say: 'I like maths.' },
+  { en: 'English', id: 'english', pl: 'język angielski', topic: 'subjects', say: 'English is fun.' },
+  { en: 'Polish', id: 'polish', pl: 'język polski', topic: 'subjects', say: "I've got Polish every day." },
+  { en: 'art', pl: 'plastyka', topic: 'subjects', say: 'We paint pictures in art.' },
+  { en: 'music', pl: 'muzyka', topic: 'subjects', say: 'We sing songs in music.' },
+  { en: 'PE', id: 'pe', pl: 'wychowanie fizyczne (WF)', topic: 'subjects', say: 'We play games in PE.' },
+  { en: 'science', pl: 'przyroda', topic: 'subjects', say: 'We learn about plants in science.' },
+  { en: 'history', pl: 'historia', topic: 'subjects', say: 'History is interesting.' },
+  { en: 'IT', id: 'it', pl: 'informatyka', topic: 'subjects', say: 'We use computers in IT.' },
+  { en: 'geography', pl: 'geografia', topic: 'subjects', say: 'We learn about countries in geography.' },
+
+  { en: 'play football', id: 'play-football', pl: 'grać w piłkę nożną', topic: 'sport', say: 'I can play football.' },
+  { en: 'play basketball', id: 'play-basketball', pl: 'grać w koszykówkę', topic: 'sport', say: 'Can you play basketball?' },
+  { en: 'play volleyball', id: 'play-volleyball', pl: 'grać w siatkówkę', topic: 'sport', say: 'We play volleyball at school.' },
+  { en: 'play tennis', id: 'play-tennis', pl: 'grać w tenisa', topic: 'sport', say: 'My sister can play tennis.' },
+  { en: 'swim', pl: 'pływać', topic: 'sport', say: 'I can swim.' },
+  { en: 'ride a bike', id: 'ride-a-bike', pl: 'jeździć na rowerze', topic: 'sport', say: 'I can ride a bike.' },
+  { en: 'ski', pl: 'jeździć na nartach', topic: 'sport', say: 'I can ski.' },
+  { en: 'skate', pl: 'jeździć na łyżwach', topic: 'sport', say: "I can't skate." },
+  { en: 'ride a horse', id: 'ride-a-horse', pl: 'jeździć konno', topic: 'sport', say: 'She can ride a horse.' },
+  { en: 'dance', pl: 'tańczyć', topic: 'sport', say: 'I like dancing.' },
+  { en: 'sing', pl: 'śpiewać', topic: 'sport', say: 'I can sing.' },
+  { en: 'play the guitar', id: 'play-the-guitar', pl: 'grać na gitarze', topic: 'sport', say: 'He can play the guitar.' },
+
+  { en: 'doctor', pl: 'lekarz', topic: 'jobs', say: 'A doctor works in a hospital.' },
+  { en: 'vet', pl: 'weterynarz', topic: 'jobs', say: 'A vet helps animals.' },
+  { en: 'cook', pl: 'kucharz', topic: 'jobs', say: 'A cook works in a restaurant.' },
+  { en: 'farmer', pl: 'rolnik', topic: 'jobs', say: 'A farmer works on a farm.' },
+  { en: 'firefighter', pl: 'strażak', topic: 'jobs', say: 'A firefighter is brave.' },
+  { en: 'police officer', id: 'police-officer', pl: 'policjant', topic: 'jobs', say: 'A police officer helps people.' },
+  { en: 'pilot', pl: 'pilot', topic: 'jobs', say: 'A pilot flies a plane.' },
+  { en: 'mechanic', pl: 'mechanik', topic: 'jobs', say: 'A mechanic repairs cars.' },
+  { en: 'artist', pl: 'artysta (malarz)', topic: 'jobs', say: 'An artist paints pictures.' },
+  { en: 'singer', pl: 'piosenkarz', topic: 'jobs', say: 'A singer sings songs.' },
+  { en: 'scientist', pl: 'naukowiec', topic: 'jobs', say: 'A scientist works in a lab.' },
+  { en: 'builder', pl: 'budowlaniec', topic: 'jobs', say: 'A builder builds houses.' },
+  { en: 'office worker', id: 'office-worker', pl: 'pracownik biurowy', topic: 'jobs', say: 'An office worker works in an office.' },
+
+  { en: 'hospital', pl: 'szpital', topic: 'places', say: "There's a hospital in my town." },
+  { en: 'bank', pl: 'bank', topic: 'places', say: "Where's the bank?" },
+  { en: 'shop', pl: 'sklep', topic: 'places', say: 'I buy bread in the shop.' },
+  { en: 'supermarket', pl: 'supermarket', topic: 'places', say: 'We go to the supermarket on Saturday.' },
+  { en: 'post office', id: 'post-office', pl: 'poczta', topic: 'places', say: "Where's the post office?" },
+  { en: 'park', pl: 'park', topic: 'places', say: "Let's go to the park!" },
+  { en: 'cinema', pl: 'kino', topic: 'places', say: "Let's go to the cinema!" },
+  { en: 'library', pl: 'biblioteka', topic: 'places', say: 'I borrow books from the library.' },
+  { en: 'restaurant', pl: 'restauracja', topic: 'places', say: 'We eat pizza in a restaurant.' },
+  { en: 'church', pl: 'kościół', topic: 'places', say: 'The church is very old.' },
+  { en: 'museum', pl: 'muzeum', topic: 'places', say: 'There are old things in the museum.' },
+  { en: 'playground', pl: 'plac zabaw', topic: 'places', say: 'Children play in the playground.' },
+  { en: 'station', pl: 'dworzec', topic: 'places', say: 'The train is at the station.' },
+  { en: 'bus stop', id: 'bus-stop', pl: 'przystanek autobusowy', topic: 'places', say: 'I wait at the bus stop.' },
+  { en: 'bus', pl: 'autobus', topic: 'transport', say: 'I go to school by bus.' },
+  { en: 'taxi', pl: 'taksówka', topic: 'transport', say: "Let's take a taxi." },
+  { en: 'tram', pl: 'tramwaj', topic: 'transport', say: 'I go to school by tram.' },
+  { en: 'ship', pl: 'statek', topic: 'transport', say: 'The ship is very big.' },
+  { en: 'boat', pl: 'łódka', topic: 'transport', say: 'We go by boat.' },
+  { en: 'helicopter', pl: 'helikopter', topic: 'transport', say: 'A helicopter can fly.' },
+  { en: 'motorbike', pl: 'motocykl', topic: 'transport', say: 'My uncle has got a motorbike.' },
+  { en: 'scooter', pl: 'hulajnoga', topic: 'transport', say: "I've got a scooter." },
+  { en: 'underground', pl: 'metro', topic: 'transport', say: 'We go by underground.' },
+  { en: 'lorry', pl: 'ciężarówka', topic: 'transport', say: 'The lorry is big.' },
+  { en: 'on foot', id: 'on-foot', pl: 'pieszo', topic: 'transport', say: 'I go to school on foot.' },
+
+  { en: 'tall', pl: 'wysoki', topic: 'looks', say: 'My dad is tall.' },
+  { en: 'short', id: 'short-person', pl: 'niski', topic: 'looks', say: 'My sister is short.' },
+  { en: 'young', pl: 'młody', topic: 'looks', say: 'My teacher is young.' },
+  { en: 'old', pl: 'stary', topic: 'looks', say: 'My grandma is old.' },
+  { en: 'curly hair', id: 'curly-hair', pl: 'kręcone włosy', topic: 'looks', say: "She's got curly hair." },
+  { en: 'blond hair', id: 'blond-hair', pl: 'blond włosy', topic: 'looks', say: "He's got blond hair." },
+  { en: 'glasses', pl: 'okulary', topic: 'looks', say: 'My mum wears glasses.' },
+  { en: 'beard', pl: 'broda', topic: 'looks', say: 'My grandpa has got a beard.' },
+  { en: 'friendly', pl: 'przyjazny', topic: 'character', say: 'My friend is friendly.' },
+  { en: 'funny', pl: 'zabawny', topic: 'character', say: 'My brother is funny.' },
+  { en: 'clever', pl: 'mądry', topic: 'character', say: 'Ola is very clever.' },
+  { en: 'shy', pl: 'nieśmiały', topic: 'character', say: "I'm a bit shy." },
+  { en: 'lazy', pl: 'leniwy', topic: 'character', say: 'My cat is lazy.' },
+  { en: 'brave', pl: 'odważny', topic: 'character', say: 'The firefighter is brave.' },
+  { en: 'kind', pl: 'miły', topic: 'character', say: 'My teacher is kind.' },
+
+  { en: 'headache', pl: 'ból głowy', topic: 'health', say: "I've got a headache." },
+  { en: 'stomachache', pl: 'ból brzucha', topic: 'health', say: "I've got a stomachache." },
+  { en: 'toothache', pl: 'ból zęba', topic: 'health', say: "I've got a toothache." },
+  { en: 'a cold', id: 'a-cold', pl: 'przeziębienie', topic: 'health', say: "I've got a cold." },
+  { en: 'a temperature', id: 'a-temperature', pl: 'gorączka', topic: 'health', say: "I've got a temperature." },
+  { en: 'a cough', id: 'a-cough', pl: 'kaszel', topic: 'health', say: "I've got a cough." },
+  { en: 'medicine', pl: 'lekarstwo', topic: 'health', say: 'Take your medicine.' },
+  { en: 'plaster', pl: 'plaster', topic: 'health', say: 'I need a plaster.' },
+
+  { en: 'lion', pl: 'lew', topic: 'wild', say: 'A lion is big and strong.' },
+  { en: 'tiger', pl: 'tygrys', topic: 'wild', say: 'A tiger has got stripes.' },
+  { en: 'elephant', pl: 'słoń', topic: 'wild', say: 'An elephant has got a long trunk.' },
+  { en: 'monkey', pl: 'małpa', topic: 'wild', say: 'A monkey can climb trees.' },
+  { en: 'giraffe', pl: 'żyrafa', topic: 'wild', say: 'A giraffe has got a long neck.' },
+  { en: 'zebra', pl: 'zebra', topic: 'wild', say: 'A zebra is black and white.' },
+  { en: 'crocodile', pl: 'krokodyl', topic: 'wild', say: 'A crocodile can swim.' },
+  { en: 'snake', pl: 'wąż', topic: 'wild', say: "A snake hasn't got legs." },
+  { en: 'bear', pl: 'niedźwiedź', topic: 'wild', say: 'A bear likes honey.' },
+  { en: 'hippo', pl: 'hipopotam', topic: 'wild', say: 'A hippo is very heavy.' },
+  { en: 'kangaroo', pl: 'kangur', topic: 'wild', say: 'A kangaroo can jump.' },
+  { en: 'penguin', pl: 'pingwin', topic: 'wild', say: "A penguin can't fly." },
+  { en: 'parrot', pl: 'papuga', topic: 'wild', say: 'A parrot can talk.' },
+  { en: 'owl', pl: 'sowa', topic: 'wild', say: 'An owl can see at night.' },
+  { en: 'fox', pl: 'lis', topic: 'wild', say: 'A fox has got a long tail.' },
+  { en: 'frog', pl: 'żaba', topic: 'wild', say: 'A frog can jump.' },
+
+  ...[['twenty-five', 'dwadzieścia pięć'], ['thirty', 'trzydzieści'], ['thirty-seven', 'trzydzieści siedem'], ['forty', 'czterdzieści'],
+    ['forty-two', 'czterdzieści dwa'], ['fifty', 'pięćdziesiąt'], ['sixty', 'sześćdziesiąt'], ['sixty-eight', 'sześćdziesiąt osiem'],
+    ['seventy', 'siedemdziesiąt'], ['eighty', 'osiemdziesiąt'], ['ninety', 'dziewięćdziesiąt'], ['ninety-nine', 'dziewięćdziesiąt dziewięć']]
+    .map(([en, pl]) => ({ en, pl, topic: 'hundred', say: `I can count to ${en}.` })),
+  { en: 'one hundred', id: 'one-hundred', alt: ['a hundred'], pl: 'sto', topic: 'hundred', say: 'I can count to one hundred.' },
 ];
 WORDS.forEach(w => { w.id = w.id || w.en; w.cat = TOPICS.find(t => t.id === w.topic).cat; });
 const img = w => `img/${w.id}.webp`;
+
+// ---------- grammar: sentences with a gap ----------
+// item: [sentence with ___, right answer, wrong answers, Polish]; a note in (brackets) is shown but not read aloud
+const GRAMMAR = [
+  { id: 'be', name: 'am / is / are', rule: '<b>I</b> → am · <b>he / she / it</b> → is · <b>you / we / they</b> → are.<br>Przeczenie: am not, isn\'t, aren\'t. Pytanie: Am I…? Is she…? Are you…?', items: [
+    ['I ___ ten years old.', 'am', ['is', 'are'], 'Mam dziesięć lat.'],
+    ['She ___ my best friend.', 'is', ['am', 'are'], 'Ona jest moją najlepszą przyjaciółką.'],
+    ['We ___ in class four.', 'are', ['is', 'am'], 'Jesteśmy w czwartej klasie.'],
+    ['My dog ___ very funny.', 'is', ['are', 'am'], 'Mój pies jest bardzo zabawny.'],
+    ['Tom and Ola ___ at school.', 'are', ['is', 'am'], 'Tomek i Ola są w szkole.'],
+    ['___ you hungry?', 'Are', ['Is', 'Am'], 'Jesteś głodna?'],
+    ['___ it your bag?', 'Is', ['Are', 'Am'], 'Czy to twoja torba?'],
+    ['I ___ not tired.', 'am', ['is', 'are'], 'Nie jestem zmęczona.'],
+    ['They ___ not at home.', 'are', ['is', 'am'], 'Nie ma ich w domu.'],
+    ['It ___ cold today.', 'is', ['are', 'am'], 'Dziś jest zimno.'],
+    ['You ___ very clever!', 'are', ['is', 'am'], 'Jesteś bardzo mądra!'],
+    ['My parents ___ teachers.', 'are', ['is', 'am'], 'Moi rodzice są nauczycielami.'],
+    ['___ your brother tall?', 'Is', ['Are', 'Am'], 'Czy twój brat jest wysoki?'],
+  ] },
+  { id: 'have', name: 'have / has got', rule: '<b>I / you / we / they</b> → have got · <b>he / she / it</b> → has got.<br>Przeczenie: haven\'t got, hasn\'t got. Pytanie: Have you got…? Has she got…?', items: [
+    ['I ___ got a cat.', 'have', ['has'], 'Mam kota.'],
+    ['She ___ got long hair.', 'has', ['have'], 'Ona ma długie włosy.'],
+    ['My dad ___ got a red car.', 'has', ['have'], 'Mój tata ma czerwony samochód.'],
+    ['We ___ got a big garden.', 'have', ['has'], 'Mamy duży ogród.'],
+    ['___ you got a pen?', 'Have', ['Has'], 'Masz długopis?'],
+    ['___ your sister got a bike?', 'Has', ['Have'], 'Czy twoja siostra ma rower?'],
+    ['A spider ___ got eight legs.', 'has', ['have'], 'Pająk ma osiem nóg.'],
+    ['They ___ got a new teacher.', 'have', ['has'], 'Oni mają nową nauczycielkę.'],
+    ['He ___ got a brother. (nie ma)', "hasn't", ["haven't"], 'On nie ma brata.'],
+    ['I ___ got a phone. (nie mam)', "haven't", ["hasn't"], 'Nie mam telefonu.'],
+    ['Ola ___ got blue eyes.', 'has', ['have'], 'Ola ma niebieskie oczy.'],
+    ['My friends ___ got a dog.', 'have', ['has'], 'Moi przyjaciele mają psa.'],
+  ] },
+  { id: 'can', name: "can / can't", rule: '<b>can</b> = umiem, mogę · <b>can\'t</b> = nie umiem, nie mogę.<br>Po can czasownik się nie zmienia: She can swim (nie: cans, swims).', items: [
+    ['A fish ___ swim.', 'can', ["can't"], 'Ryba umie pływać.'],
+    ['A dog ___ fly.', "can't", ['can'], 'Pies nie umie latać.'],
+    ['A bird ___ fly.', 'can', ["can't"], 'Ptak umie latać.'],
+    ['A penguin ___ fly.', "can't", ['can'], 'Pingwin nie umie latać.'],
+    ['A cat ___ read.', "can't", ['can'], 'Kot nie umie czytać.'],
+    ['A monkey ___ climb trees.', 'can', ["can't"], 'Małpa umie wspinać się na drzewa.'],
+    ['A baby ___ drive a car.', "can't", ['can'], 'Niemowlę nie umie prowadzić samochodu.'],
+    ['A kangaroo ___ jump.', 'can', ["can't"], 'Kangur umie skakać.'],
+    ['A snail ___ run fast.', "can't", ['can'], 'Ślimak nie umie szybko biegać.'],
+    ['A parrot ___ talk.', 'can', ["can't"], 'Papuga umie mówić.'],
+    ['___ you swim?', 'Can', ['Are', 'Has'], 'Umiesz pływać?'],
+    ['She can ___ the guitar.', 'play', ['plays'], 'Ona umie grać na gitarze.'],
+    ['He can ___ very fast.', 'run', ['runs'], 'On umie bardzo szybko biegać.'],
+  ] },
+  { id: 'there', name: 'there is / are', rule: '<b>There is</b> + jedna rzecz: There\'s a cat. · <b>There are</b> + kilka rzeczy: There are two cats.<br>Pytanie: Is there…? Are there…?', items: [
+    ['There ___ a cat on the sofa.', 'is', ['are'], 'Na kanapie jest kot.'],
+    ['There ___ two books on the desk.', 'are', ['is'], 'Na biurku są dwie książki.'],
+    ['There ___ an apple in my bag.', 'is', ['are'], 'W mojej torbie jest jabłko.'],
+    ['There ___ five people in my family.', 'are', ['is'], 'W mojej rodzinie jest pięć osób.'],
+    ['There ___ a lot of trees in the park.', 'are', ['is'], 'W parku jest dużo drzew.'],
+    ['___ there a TV in your room?', 'Is', ['Are'], 'Czy w twoim pokoju jest telewizor?'],
+    ['___ there any eggs in the fridge?', 'Are', ['Is'], 'Czy w lodówce są jajka?'],
+    ['There ___ a mirror in the bathroom.', 'is', ['are'], 'W łazience jest lustro.'],
+    ['There ___ three bedrooms in our house.', 'are', ['is'], 'W naszym domu są trzy sypialnie.'],
+    ['There ___ a park near my school.', 'is', ['are'], 'Koło mojej szkoły jest park.'],
+  ] },
+  { id: 'an', name: 'a / an', rule: '<b>an</b> przed samogłoską (a, e, i, o, u): an apple, an egg · <b>a</b> przed pozostałymi: a dog, a banana.', items: [
+    ["It's ___ apple.", 'an', ['a'], 'To jest jabłko.'],
+    ["It's ___ dog.", 'a', ['an'], 'To jest pies.'],
+    ["It's ___ elephant.", 'an', ['a'], 'To jest słoń.'],
+    ["It's ___ orange.", 'an', ['a'], 'To jest pomarańcza.'],
+    ["It's ___ banana.", 'a', ['an'], 'To jest banan.'],
+    ["It's ___ egg.", 'an', ['a'], 'To jest jajko.'],
+    ["It's ___ umbrella.", 'an', ['a'], 'To jest parasol.'],
+    ["It's ___ cat.", 'a', ['an'], 'To jest kot.'],
+    ["It's ___ ice cream.", 'an', ['a'], 'To są lody.'],
+    ["It's ___ pencil.", 'a', ['an'], 'To jest ołówek.'],
+    ["It's ___ owl.", 'an', ['a'], 'To jest sowa.'],
+    ["It's ___ house.", 'a', ['an'], 'To jest dom.'],
+  ] },
+  { id: 'plural', name: 'liczba mnoga', rule: 'Zwykle <b>-s</b>: cats · <b>-es</b> po s, x, ch, sh: boxes, watches · <b>y → ies</b>: babies.<br>Nieregularne: child → children, man → men, woman → women, tooth → teeth, foot → feet, mouse → mice, person → people, sheep → sheep.', items: [
+    ['one child, two ___', 'children', ['childs'], 'jedno dziecko, dwoje dzieci'],
+    ['one mouse, three ___', 'mice', ['mouses'], 'jedna mysz, trzy myszy'],
+    ['one box, two ___', 'boxes', ['boxs'], 'jedno pudełko, dwa pudełka'],
+    ['one man, two ___', 'men', ['mans'], 'jeden mężczyzna, dwóch mężczyzn'],
+    ['one tooth, two ___', 'teeth', ['tooths'], 'jeden ząb, dwa zęby'],
+    ['one foot, two ___', 'feet', ['foots'], 'jedna stopa, dwie stopy'],
+    ['one bus, two ___', 'buses', ['buss'], 'jeden autobus, dwa autobusy'],
+    ['one woman, two ___', 'women', ['womans'], 'jedna kobieta, dwie kobiety'],
+    ['one baby, two ___', 'babies', ['babys'], 'jedno niemowlę, dwoje niemowląt'],
+    ['one sheep, five ___', 'sheep', ['sheeps'], 'jedna owca, pięć owiec'],
+    ['one person, ten ___', 'people', ['peoples'], 'jedna osoba, dziesięć osób'],
+    ['one watch, two ___', 'watches', ['watchs'], 'jeden zegarek, dwa zegarki'],
+    ['one strawberry, ten ___', 'strawberries', ['strawberrys'], 'jedna truskawka, dziesięć truskawek'],
+  ] },
+  { id: 'poss', name: 'my / his / her', rule: '<b>I</b> → my · <b>you</b> → your · <b>he</b> → his · <b>she</b> → her · <b>it</b> → its · <b>we</b> → our · <b>they</b> → their.', items: [
+    ['This is Tom. ___ bag is blue.', 'His', ['Her', 'Their'], 'To jest Tomek. Jego torba jest niebieska.'],
+    ['This is Ola. ___ cat is black.', 'Her', ['His', 'My'], 'To jest Ola. Jej kot jest czarny.'],
+    ["I've got a dog. ___ dog is small.", 'My', ['Your', 'Her'], 'Mam psa. Mój pies jest mały.'],
+    ['We love ___ teacher.', 'our', ['their', 'my'], 'Kochamy naszą nauczycielkę.'],
+    ['They play in ___ garden.', 'their', ['our', 'his'], 'Oni bawią się w swoim ogrodzie.'],
+    ['Kasia, is this ___ pen?', 'your', ['my', 'her'], 'Kasiu, czy to twój długopis?'],
+    ['My brother and I share ___ bedroom.', 'our', ['their', 'your'], 'Mój brat i ja mamy wspólną sypialnię.'],
+    ['The dog is eating ___ food.', 'its', ["it's", 'his'], 'Pies je swoje jedzenie.'],
+    ['Mr Smith is ___ English teacher.', 'our', ['we', 'us'], 'Pan Smith jest naszym nauczycielem angielskiego.'],
+    ['Is that ___ house, Ben?', 'your', ['you', 'yours'], 'Czy to twój dom, Ben?'],
+  ] },
+  { id: 'saxon', name: "czyje? ('s)", rule: 'Czyje? Dodajemy <b>\'s</b>: Ola\'s bag = torba Oli, my dad\'s car = samochód mojego taty.', items: [
+    ['This is ___ bag. (torba Oli)', "Ola's", ['Olas', 'Ola'], 'To jest torba Oli.'],
+    ['That is my ___ car. (samochód taty)', "dad's", ['dads', 'dad'], 'To jest samochód mojego taty.'],
+    ["It's ___ dog. (pies Tomka)", "Tom's", ['Toms', 'Tom'], 'To jest pies Tomka.'],
+    ["My ___ name is Basia. (imię mamy)", "mum's", ['mums', 'mum'], 'Moja mama ma na imię Basia.'],
+    ["This is my ___ bike. (rower brata)", "brother's", ['brothers', 'brother'], 'To jest rower mojego brata.'],
+    ["Where is ___ book? (książka Kasi)", "Kasia's", ['Kasias', 'Kasia'], 'Gdzie jest książka Kasi?'],
+    ["My ___ house is big. (dom babci)", "grandma's", ['grandmas', 'grandma'], 'Dom mojej babci jest duży.'],
+    ["The ___ tail is long. (ogon kota)", "cat's", ['cats', 'cat'], 'Ogon kota jest długi.'],
+  ] },
+  { id: 'this', name: 'this / that', rule: '<b>this</b> – ten (blisko) · <b>these</b> – te (blisko, kilka) · <b>that</b> – tamten (daleko) · <b>those</b> – tamte (daleko, kilka).', items: [
+    ['___ is my book. (blisko)', 'This', ['These', 'That'], 'To jest moja książka.'],
+    ['___ are my shoes. (blisko)', 'These', ['This', 'Those'], 'To są moje buty.'],
+    ['Look at ___ bird in the sky! (daleko)', 'that', ['this', 'those'], 'Popatrz na tamtego ptaka na niebie!'],
+    ['___ are my friends over there. (daleko)', 'Those', ['That', 'These'], 'Tamci tam to moi przyjaciele.'],
+    ['Is ___ your pen? (blisko)', 'this', ['these', 'those'], 'Czy to twój długopis?'],
+    ['I like ___ trees over there.', 'those', ['that', 'these'], 'Lubię tamte drzewa.'],
+    ['___ apples are very good. (blisko)', 'These', ['This', 'That'], 'Te jabłka są bardzo dobre.'],
+    ["What's ___? (daleko)", 'that', ['those', 'these'], 'Co to jest (tam)?'],
+  ] },
+  { id: 'simple', name: 'Present Simple', rule: 'Zwykle, codziennie: <b>I / you / we / they</b> play · <b>he / she / it</b> plays.<br>Uwaga: watches, goes, does, brushes, has. Przeczenie: don\'t / doesn\'t + czasownik bez -s.', items: [
+    ['She ___ tennis on Monday.', 'plays', ['play'], 'Ona gra w tenisa w poniedziałek.'],
+    ['I ___ breakfast at seven.', 'have', ['has'], 'Jem śniadanie o siódmej.'],
+    ['He ___ to school by bus.', 'goes', ['go'], 'On jeździ do szkoły autobusem.'],
+    ['My mum ___ in a hospital.', 'works', ['work'], 'Moja mama pracuje w szpitalu.'],
+    ['We ___ football after school.', 'play', ['plays'], 'Gramy w piłkę po szkole.'],
+    ['Tom ___ TV every evening.', 'watches', ['watch'], 'Tomek ogląda telewizję co wieczór.'],
+    ['My cat ___ fish.', 'likes', ['like'], 'Mój kot lubi ryby.'],
+    ['They ___ English at school.', 'learn', ['learns'], 'Oni uczą się angielskiego w szkole.'],
+    ['He ___ his teeth after breakfast.', 'brushes', ['brush'], 'On myje zęby po śniadaniu.'],
+    ['She ___ like milk.', "doesn't", ["don't"], 'Ona nie lubi mleka.'],
+    ['I ___ like spiders.', "don't", ["doesn't"], 'Nie lubię pająków.'],
+    ['My dad ___ up at six.', 'gets', ['get'], 'Mój tata wstaje o szóstej.'],
+    ['Ola ___ her homework in the afternoon.', 'does', ['do'], 'Ola odrabia lekcje po południu.'],
+  ] },
+  { id: 'ing', name: 'Present Continuous', rule: 'Teraz, w tej chwili: <b>am / is / are + -ing</b>. Zwykle + ing: play → playing.<br>Bez -e: dance → dancing, write → writing. Podwajamy: swim → swimming, run → running, sit → sitting.', items: [
+    ['She is ___ now. (dance)', 'dancing', ['danceing'], 'Ona teraz tańczy.'],
+    ['They are ___ in the sea. (swim)', 'swimming', ['swiming'], 'Oni pływają w morzu.'],
+    ['He is ___ to school. (run)', 'running', ['runing'], 'On biegnie do szkoły.'],
+    ['I am ___ a letter. (write)', 'writing', ['writeing'], 'Piszę list.'],
+    ['We are ___ football. (play)', 'playing', ['plaing'], 'Gramy w piłkę.'],
+    ['The baby is ___. (sleep)', 'sleeping', ['sleepping'], 'Dziecko śpi.'],
+    ['Mum is ___ a cake. (make)', 'making', ['makeing'], 'Mama robi ciasto.'],
+    ['Tom is ___ on the chair. (sit)', 'sitting', ['siting'], 'Tomek siedzi na krześle.'],
+    ["I'm ___ a book. (read)", 'reading', ['readding'], 'Czytam książkę.'],
+    ['The dog ___ eating. (is / are)', 'is', ['are'], 'Pies je.'],
+  ] },
+];
 
 // [word, author, licence, licence url, file page]
 const CREDITS = [
@@ -684,6 +1116,41 @@ if ('serviceWorker' in navigator && location.protocol !== 'file:') {
   const plLine = w => `<p class="pl"${S.pl === 'on' ? '' : ' hidden'}>${w.pl}</p>`;
   const sayBtn = (text, cls = '') => `<button class="say ${cls}" type="button" data-say="${text}" aria-label="Posłuchaj: ${text}">${SPK}</button>`;
 
+  // Napisz / Dyktando: the child types the word; the card checks the spelling instead of asking Umiem / Jeszcze nie
+  const writing = () => S.mode === 'write' || S.mode === 'dict';
+  const esc = t => t.replace(/[&<>"]/g, ch => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[ch]);
+  // capitals, hyphens and punctuation never make an answer wrong; the card then shows the exact spelling
+  const norm = t => t.toLowerCase().replace(/[’‘`]/g, "'").replace(/[-‐–]/g, ' ').replace(/[.!?,]/g, '').replace(/\s+/g, ' ').trim();
+  // first letter, then one _ per letter: "k _ _ _ _ _ _"
+  const pattern = t => [...t].map((ch, i) => i === 0 ? ch : /[a-z]/i.test(ch) ? '_' : ch === ' ' ? '\u2003' : ch).join(' ');
+  // the typed word with extra or wrong letters struck out and missing ones shown as _ (longest common subsequence)
+  function diffHtml(a, b) {
+    const A = [...a], B = [...b], n = A.length, m = B.length, eq = (x, y) => x.toLowerCase() === y.toLowerCase();
+    const L = Array.from({ length: n + 1 }, () => new Array(m + 1).fill(0));
+    for (let i = n - 1; i >= 0; i--) for (let j = m - 1; j >= 0; j--) L[i][j] = eq(A[i], B[j]) ? L[i + 1][j + 1] + 1 : Math.max(L[i + 1][j], L[i][j + 1]);
+    let i = 0, j = 0, out = '';
+    while (i < n && j < m) {
+      if (eq(A[i], B[j])) { out += esc(A[i]); i++; j++; }
+      else if (L[i + 1][j] >= L[i][j + 1]) out += `<s>${esc(A[i++])}</s>`;
+      else { out += '<ins>_</ins>'; j++; }
+    }
+    while (i < n) out += `<s>${esc(A[i++])}</s>`;
+    while (j++ < m) out += '<ins>_</ins>';
+    return out;
+  }
+  function check() {
+    if (phase !== 'question' || !writing()) return;
+    const w = cur().w, typed = $('answer').value.trim();
+    if (!typed) { $('answer').focus(); return; }
+    const ok = [w.en, ...(w.alt || [])].some(a => norm(a) === norm(typed));
+    const exact = [w.en, ...(w.alt || [])].includes(typed);
+    $('answer').blur();
+    reveal();
+    $('typed').innerHTML = ok ? (exact ? '' : `Dobrze! Piszemy dokładnie tak: <b>${esc(w.en)}</b>`) : `Twoja odpowiedź: ${diffHtml(typed, w.en)}`;
+    judge(ok);
+  }
+  function giveUp() { if (phase !== 'question') return; reveal(); judge(false); }
+
   let shownAt = 0; // when the current card appeared; "Umiem!" faster than 0.5 s earns no stars
   function showCard() {
     const c = cur();
@@ -697,7 +1164,18 @@ if ('serviceWorker' in navigator && location.protocol !== 'file:') {
     const w = c.w;
     const badge = c.retry ? '<span class="badge">Jeszcze raz</span>' : '';
     const ask = { ...ASK, ...catOf(w.cat).ask }[S.mode];
-    if (S.mode === 'pic') {
+    card.classList.toggle('writing', writing());
+    if (writing()) {
+      const top = S.mode === 'write' ? `${photo(w)}<p class="pl">${w.pl}</p>` : sayBtn(w.en, 'big');
+      $('front').innerHTML = `${badge}${top}<form class="write" id="write">
+        <input id="answer" type="text" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false" enterkeyhint="done" placeholder="${ask}" aria-label="${ask}">
+        <button class="btn primary" type="submit">Sprawdź</button></form>
+        <p class="hint-line"><button class="link" type="button" id="hint-btn">Podpowiedź</button></p>`;
+      $('write').onsubmit = e => { e.preventDefault(); check(); };
+      // a hint still lets the card count as known, but pays only the small "correction" stars
+      $('hint-btn').onclick = () => { c.hinted = true; $('hint-btn').parentNode.textContent = pattern(w.en); $('answer').focus(); };
+      setTimeout(() => phase === 'question' && cur() === c && $('answer') && $('answer').focus({ preventScroll: true }), 350);
+    } else if (S.mode === 'pic') {
       $('front').innerHTML = `${badge}${photo(w)}<p class="prompt">${ask}</p>`;
     } else if (S.mode === 'word') {
       $('front').innerHTML = `${badge}<p class="word"><u>${w.en}</u>${sayBtn(w.en)}</p><p class="prompt">${ask}</p>`;
@@ -705,10 +1183,11 @@ if ('serviceWorker' in navigator && location.protocol !== 'file:') {
       $('front').innerHTML = `${badge}${sayBtn(w.en, 'big')}<p class="prompt">${ask}</p>`;
     }
     $('back').innerHTML = `${photo(w)}<p class="word"><u>${w.en}</u>${sayBtn(w.en)}</p>${plLine(w)}
-      <button class="sentence" type="button" data-say="${w.say}">${SPK}${w.say}</button><p class="fb" id="fb"></p>`;
+      <button class="sentence" type="button" data-say="${w.say}">${SPK}${w.say}</button><p class="typed" id="typed"></p><p class="fb" id="fb"></p>`;
     // warm up the next picture
     const n = R.queue[1]; if (n) new Image().src = img(n.w);
-    if (S.speak === 'on' && interacted && S.mode !== 'pic') setTimeout(() => phase === 'question' && cur() === c && speech.say(w.en), 250);
+    // Dyktando always speaks (there is nothing else on the card); Napisz never gives the word away before the answer
+    if (interacted && (S.mode === 'dict' || S.speak === 'on' && (S.mode === 'word' || S.mode === 'listen'))) setTimeout(() => phase === 'question' && cur() === c && speech.say(w.en), 250);
     renderControls();
     renderStats();
   }
@@ -721,7 +1200,11 @@ if ('serviceWorker' in navigator && location.protocol !== 'file:') {
   function renderControls() {
     const a = $('actions'); a.innerHTML = '';
     const hint = $('kbd-hint');
-    if (phase === 'question') {
+    if (writing()) {
+      if (phase === 'question') { a.append(btn('Nie wiem', 'bad', giveUp)); hint.innerHTML = 'Wpisz słowo i naciśnij <kbd>Enter</kbd>'; }
+      else if (phase === 'ok' || phase === 'bad') { a.append(btn('Dalej →', 'primary', next)); hint.innerHTML = '<kbd>Enter</kbd> dalej'; }
+      else hint.innerHTML = '&nbsp;';
+    } else if (phase === 'question') {
       a.append(btn('Odwróć kartę', 'primary', reveal));
       hint.innerHTML = 'Kliknij kartę albo naciśnij <kbd>Spacja</kbd>';
     } else if (phase === 'revealed') {
@@ -753,18 +1236,19 @@ if ('serviceWorker' in navigator && location.protocol !== 'file:') {
     // the phase guard above makes each card score once
     // a right answer tapped less than 0.5 s after the card appeared earns nothing (Pawel's call: no other limits)
     const tooFast = performance.now() - shownAt < 500;
-    if (STARS) { if (!ok) STARS.wrong(); else if (tooFast) {} else if (c.retry || R.review) STARS.retry(); else STARS.correct(); }
+    if (STARS) { if (!ok) STARS.wrong(); else if (tooFast) {} else if (c.retry || R.review || c.hinted) STARS.retry(); else STARS.correct(); }
     if (ok) { R.streak++; R.best = Math.max(R.best, R.streak); if (R.streak % 5 === 0) confetti(50); }
     else { R.streak = 0; R.mistakes.set(c.w.id, c.w); }
     phase = ok ? 'ok' : 'bad';
     const card = $('card');
     card.classList.add(ok ? 'ok' : 'bad');
-    $('fb').textContent = ok ? PRAISE[Math.floor(Math.random() * PRAISE.length)] : 'Wróci za chwilę!';
+    $('fb').textContent = ok ? PRAISE[Math.floor(Math.random() * PRAISE.length)] : writing() ? 'Popatrz, jak to się pisze. Wróci za chwilę!' : 'Wróci za chwilę!';
     if (!ok) { card.classList.add('shake'); setTimeout(() => card.classList.remove('shake'), 450); }
     renderControls();
     renderStats();
     renderTiles();
-    nextTimer = setTimeout(next, ok ? 800 : 1300);
+    // a spelling mistake needs time to read the right word
+    nextTimer = setTimeout(next, writing() ? (ok ? 1600 : 4000) : ok ? 800 : 1300);
   }
 
   function next() {
@@ -809,18 +1293,21 @@ if ('serviceWorker' in navigator && location.protocol !== 'file:') {
     const s = e.target.closest('[data-say]');
     if (s) { e.stopPropagation(); speech.say(s.dataset.say); }
   }, true);
-  $('card').addEventListener('click', e => { if (!e.target.closest('[data-say]')) reveal(); });
+  $('card').addEventListener('click', e => { if (!writing() && !e.target.closest('[data-say]')) reveal(); });
   document.addEventListener('keydown', e => {
     if ($('tab-fiszki').hidden || e.ctrlKey || e.metaKey || e.altKey) return;
     if (e.target.closest && e.target.closest('button') && (e.key === ' ' || e.key === 'Enter')) return;
+    if (e.target.closest && e.target.closest('input')) return;
     if (phase === 'summary') { if (e.key === 'Enter') newRound(); return; }
+    if (writing()) { if (e.key === 'Enter' && (phase === 'ok' || phase === 'bad')) { e.preventDefault(); next(); } return; }
     if ((e.key === ' ' || e.key === 'Enter') && phase === 'question') { e.preventDefault(); reveal(); }
     else if (e.key === 'ArrowRight') judge(true);
     else if (e.key === 'ArrowLeft') judge(false);
   });
 
   // ---------- settings ----------
-  $('cat-seg').innerHTML = CATS.map(c => `<button type="button" data-v="${c.id}">${c.name}</button>`).join('');
+  $('cat-seg').innerHTML = LEVELS.map(([l, name]) => `<span class="seg-group">${name}</span>` +
+    CATS.filter(c => c.level === l).map(c => `<button type="button" data-v="${c.id}">${c.name}</button>`).join('')).join('');
   // the topic buttons depend on the category: rebuilt whenever it changes; one-topic categories hide the field
   function renderTopics() {
     const ts = catOf(S.cat).topics;
@@ -864,8 +1351,8 @@ if ('serviceWorker' in navigator && location.protocol !== 'file:') {
       html += '</div>';
     }
     $('tiles').innerHTML = html;
-    const all = WORDS.filter(w => level(w) === 4).length;
-    $('overall').textContent = `Umiem ${mastered} z ${words.length} · razem ${all} z ${WORDS.length}`;
+    const lw = WORDS.filter(w => catOf(w.cat).level === cat.level), all = lw.filter(w => level(w) === 4).length;
+    $('overall').textContent = `Umiem ${mastered} z ${words.length} · ${LEVELS.find(([l]) => l === cat.level)[1].toLowerCase()} razem: ${all} z ${lw.length}`;
   }
   function resetPrompt() {
     const box = $('reset-box');
@@ -884,6 +1371,126 @@ if ('serviceWorker' in navigator && location.protocol !== 'file:') {
 
   renderSettings();
   renderTiles();
+  newRound();
+})();
+
+// ---------- grammar quiz ----------
+(() => {
+  const $ = id => document.getElementById(id);
+  const LS = 'angielski.gramatyka.v1';
+  let store;
+  try { store = JSON.parse(localStorage.getItem(LS)); } catch (e) {}
+  store = { settings: { set: 'be', size: '10', pl: 'on', ...(store && store.settings) }, best: (store && store.best) || {} };
+  const save = () => { try { localStorage.setItem(LS, JSON.stringify(store)); } catch (e) {} };
+  const S = store.settings;
+  if (S.set !== 'all' && !GRAMMAR.some(g => g.id === S.set)) S.set = 'be';
+  const PRAISE = ['Brawo!', 'Super!', 'Świetnie!', 'Well done!', 'Great!', 'Tak jest!', 'Good job!'];
+  const shuffle = a => { for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+  const ITEMS = GRAMMAR.flatMap(g => g.items.map(([q, a, wrong, pl]) => ({ q, a, wrong, pl, set: g })));
+  const spoken = it => it.q.replace(/\s*\(.*?\)/g, '').replace('___', it.a);
+
+  let R = null, phase = 'question', timer = null;
+  function newRound(items) {
+    clearTimeout(timer);
+    const pool = items || shuffle(ITEMS.filter(it => S.set === 'all' || it.set.id === S.set));
+    STARS && STARS.newSet();
+    R = { queue: pool.slice(0, S.size === 'all' ? pool.length : +S.size).map(it => ({ it, retry: false })), ok: 0, bad: 0, streak: 0, best: 0,
+      mistakes: new Set(), done: false, review: !!items };
+    $('g-summary').classList.add('hidden');
+    $('g-play').classList.remove('hidden');
+    show();
+  }
+  const cur = () => R && R.queue[0];
+  function show() {
+    const c = cur(); phase = 'question';
+    const it = c.it;
+    $('g-rule-body').innerHTML = it.set.rule;
+    $('g-rule-name').textContent = it.set.name;
+    $('g-sent').innerHTML = (c.retry ? '<span class="badge">Jeszcze raz</span>' : '') + it.q.replace('___', '<span class="gap" id="g-gap">___</span>').replace(/\((.*?)\)/, '<small>($1)</small>');
+    $('g-pl').textContent = it.pl; $('g-pl').hidden = S.pl !== 'on';
+    $('g-fb').textContent = '';
+    $('g-card').classList.remove('ok', 'bad');
+    const opts = shuffle([it.a, ...it.wrong]);
+    $('g-opts').innerHTML = '';
+    opts.forEach((o, i) => {
+      const b = document.createElement('button');
+      b.type = 'button'; b.className = 'btn opt'; b.innerHTML = `<kbd>${i + 1}</kbd> ${o}`; b.dataset.v = o;
+      b.onclick = () => answer(o); $('g-opts').append(b);
+    });
+    $('g-hint').innerHTML = `Kliknij odpowiedź albo naciśnij ${opts.map((_, i) => `<kbd>${i + 1}</kbd>`).join(' ')}`;
+    stats();
+  }
+  function stats() {
+    $('g-ok').textContent = R.ok; $('g-bad').textContent = R.bad; $('g-streak').textContent = R.streak; $('g-left').textContent = R.queue.length;
+  }
+  function answer(o) {
+    if (phase !== 'question') return;
+    const c = cur(), it = c.it, ok = o === it.a;
+    phase = ok ? 'ok' : 'bad';
+    if (!c.retry) { if (ok) R.ok++; else R.bad++; }
+    if (STARS) { if (!ok) STARS.wrong(); else if (c.retry || R.review) STARS.retry(); else STARS.correct(); }
+    if (ok) { R.streak++; R.best = Math.max(R.best, R.streak); if (R.streak % 5 === 0) confetti(50); }
+    else { R.streak = 0; R.mistakes.add(it); }
+    $('g-gap').textContent = it.a; $('g-gap').classList.add('ok'); // the gap always shows the right answer
+    $('g-card').classList.add(ok ? 'ok' : 'bad');
+    $('g-opts').querySelectorAll('button').forEach(b => { b.disabled = true; if (b.dataset.v === it.a) b.classList.add('ok'); else if (b.dataset.v === o) b.classList.add('bad'); });
+    $('g-fb').textContent = ok ? PRAISE[Math.floor(Math.random() * PRAISE.length)] : 'Popatrz na ściągę. Wróci za chwilę!';
+    if (!ok) { $('g-rule').open = true; $('g-card').classList.add('shake'); setTimeout(() => $('g-card').classList.remove('shake'), 450); }
+    speech.say(spoken(it));
+    stats();
+    $('g-hint').innerHTML = '<kbd>Enter</kbd> dalej';
+    timer = setTimeout(next, ok ? 1500 : 3500);
+  }
+  function next() {
+    clearTimeout(timer);
+    if (phase !== 'ok' && phase !== 'bad') return;
+    const c = R.queue.shift();
+    if (phase === 'bad') R.queue.splice(Math.min(3, R.queue.length), 0, { it: c.it, retry: true });
+    if (!R.queue.length) return summary();
+    show();
+  }
+  function summary() {
+    phase = 'summary';
+    if (!R.done) { R.done = true; STARS && (R.review ? STARS.newSet() : STARS.setDone()); }
+    const first = R.ok + R.bad, pct = first ? Math.round(100 * R.ok / first) : 0;
+    if (!R.review) { store.best[S.set] = Math.max(store.best[S.set] || 0, pct); save(); renderSettings(); }
+    const stars = pct >= 90 ? 3 : pct >= 70 ? 2 : pct >= 40 ? 1 : 0;
+    const title = pct === 100 ? 'Perfect!' : pct >= 90 ? 'Brawo! Świetna robota!' : pct >= 70 ? 'Bardzo dobrze!' : pct >= 40 ? 'Nieźle, ćwiczymy dalej!' : 'Spróbuj jeszcze raz, będzie lepiej!';
+    const el = $('g-summary'), mistakes = [...R.mistakes];
+    el.innerHTML = `<h2>${title}</h2>
+      <div class="stars">${[0, 1, 2].map(i => `<span class="${i < stars ? '' : 'off'}">★</span>`).join('')}</div>
+      <div class="big-score">${R.ok} z ${first} od razu dobrze · najdłuższa seria: ${R.best}</div>
+      ${mistakes.length ? `<p class="prompt">Te zdania warto powtórzyć:</p><ul class="g-mistakes">${mistakes.map(it =>
+        `<li><button type="button" class="link" data-say="${spoken(it).replace(/"/g, '&quot;')}">${spoken(it)}</button></li>`).join('')}</ul>` : ''}
+      <div class="actions"></div>`;
+    const a = el.querySelector('.actions');
+    const mk = (l, cls, fn) => { const b = document.createElement('button'); b.type = 'button'; b.className = 'btn ' + cls; b.textContent = l; b.onclick = fn; return b; };
+    if (mistakes.length) a.append(mk('Powtórz trudne', 'bad', () => newRound(shuffle(mistakes))));
+    a.append(mk('Nowa runda ↻', 'primary', () => newRound()));
+    $('g-play').classList.add('hidden'); el.classList.remove('hidden');
+    if (stars >= 2) confetti(stars === 3 ? 160 : 80);
+  }
+
+  document.addEventListener('keydown', e => {
+    if ($('tab-gramatyka').hidden || e.ctrlKey || e.metaKey || e.altKey) return;
+    if (phase === 'summary') { if (e.key === 'Enter') newRound(); return; }
+    if (phase === 'question' && /^[1-3]$/.test(e.key)) { const b = $('g-opts').querySelectorAll('button')[+e.key - 1]; if (b) b.click(); }
+    else if (e.key === 'Enter' && (phase === 'ok' || phase === 'bad')) { e.preventDefault(); next(); }
+  });
+
+  $('g-set-seg').innerHTML = [...GRAMMAR.map(g => [g.id, g.name]), ['all', 'Wszystko']].map(([v, l]) => `<button type="button" data-v="${v}">${l}</button>`).join('');
+  const segs = { 'g-set-seg': 'set', 'g-size-seg': 'size', 'g-pl-seg': 'pl' };
+  function renderSettings() {
+    for (const [id, k] of Object.entries(segs)) $(id).querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.v === S[k])));
+    const n = S.set === 'all' ? ITEMS.length : GRAMMAR.find(g => g.id === S.set).items.length, best = store.best[S.set];
+    $('g-set-hint').textContent = `${n} zdań` + (best != null ? ` · najlepszy wynik: ${best}%` : '');
+  }
+  for (const [id, k] of Object.entries(segs)) $(id).querySelectorAll('button').forEach(b => b.onclick = () => {
+    S[k] = b.dataset.v; save(); renderSettings();
+    if (k === 'pl') $('g-pl').hidden = S.pl !== 'on'; else newRound();
+  });
+  $('g-new').onclick = () => newRound();
+  renderSettings();
   newRound();
 })();
 

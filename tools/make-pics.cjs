@@ -12,6 +12,9 @@ const NOTO = c => `https://raw.githubusercontent.com/googlefonts/noto-emoji/main
 const BG = {
   school: '#fff1c9', colours: '#f3efe4', numbers: '#e3f1ff', body: '#ffe3dc', family: '#ffe6f0',
   food: '#e6f6da', clothes: '#e8e4ff', toys: '#ffe8cc', weather: '#dcefff', adj: '#e9f7ef', tobe: '#fdf0d5',
+  // klasa 4
+  home: '#ffeedd', day: '#e5f3ff', time: '#f1ecff', subjects: '#fff1c9', sport: '#e3f7e6', jobs: '#ffe9e0', town: '#e8eefc',
+  look: '#fde7f3', health: '#e3f6f6', wild: '#eef6dd', hundred: '#e3f1ff',
 };
 
 // kinds: e = one emoji; pair = same emoji twice, `on` says which one is meant; num = numeral + stars;
@@ -67,6 +70,47 @@ const NUMS = ['one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'n
   'fourteen', 'fifteen', 'sixteen', 'seventeen', 'eighteen', 'nineteen', 'twenty'];
 NUMS.forEach((n, i) => PICS[n] = { cat: 'numbers', num: i + 1, star: '2b50' });
 
+// ---------- klasa 4 ----------
+const add = (cat, list) => list.forEach(([id, e, more]) => PICS[id] = { cat, ...(typeof e === 'string' ? { e } : e), ...more });
+add('home', [['house', '1f3e0'], ['flat', '1f3e2'], ['living-room', '1f6cb'], ['kitchen', '1f373'], ['bedroom', '1f6cf'], ['bathroom', '1f6c1'],
+  ['garden', '1f3e1'], ['door', '1f6aa'], ['window', '1fa9f'], ['mirror', '1fa9e'], ['tv', '1f4fa'], ['shower', '1f6bf'], ['toilet', '1f6bd']]);
+add('day', [['get-up', '23f0'], ['have-a-shower', '1f6bf'], ['brush-teeth', '1faa5'], ['get-dressed', '1f45a'], ['have-breakfast', '1f963'],
+  ['go-to-school', '1f6b8'], ['have-lunch', '1f35d'], ['do-homework', '1f4dd'], ['play-games', '1f3ae'], ['watch-tv', '1f4fa'],
+  ['read-a-book', '1f4d6'], ['go-to-bed', '1f6cc']]);
+const DAYS = [['monday', 'poniedziałek'], ['tuesday', 'wtorek'], ['wednesday', 'środa'], ['thursday', 'czwartek'], ['friday', 'piątek'],
+  ['saturday', 'sobota'], ['sunday', 'niedziela']];
+DAYS.forEach(([id, pl]) => PICS[id] = { cat: 'time', cal: pl, top: 'TYDZIEŃ' });
+const MONTHS = [['january', 'styczeń', '2744'], ['february', 'luty', '26c4'], ['march', 'marzec', '1f337'], ['april', 'kwiecień', '1f430'],
+  ['may', 'maj', '1f338'], ['june', 'czerwiec', '1f353'], ['july', 'lipiec', '1f31e'], ['august', 'sierpień', '1f3d6'],
+  ['september', 'wrzesień', '1f392'], ['october', 'październik', '1f342'], ['november', 'listopad', '1f327'], ['december', 'grudzień', '1f384']];
+MONTHS.forEach(([id, pl, e]) => PICS[id] = { cat: 'time', cal: pl, top: 'MIESIĄC', e });
+[['seven-oclock', 7, 0], ['twelve-oclock', 12, 0], ['half-past-two', 2, 30], ['half-past-six', 6, 30], ['quarter-past-nine', 9, 15],
+  ['quarter-past-eleven', 11, 15], ['quarter-to-four', 3, 45], ['quarter-to-eight', 7, 45]].forEach(([id, h, m]) => PICS[id] = { cat: 'time', clock: [h, m] });
+add('subjects', [['maths', '1f9ee'], ['english', '1f1ec_1f1e7'], ['polish', '1f1f5_1f1f1'], ['art', '1f3a8'], ['music', '1f3bc'], ['pe', '1f938'],
+  ['science', '1f52c'], ['history', '1f3f0'], ['it', '1f4bb'], ['geography', '1f30d']]);
+add('sport', [['play-football', '26bd'], ['play-basketball', '1f3c0'], ['play-volleyball', '1f3d0'], ['play-tennis', '1f3be'], ['swim', '1f3ca'],
+  ['ride-a-bike', '1f6b4'], ['ski', '26f7'], ['skate', '26f8'], ['ride-a-horse', '1f3c7'], ['dance', '1f483'], ['sing', '1f3a4'], ['play-the-guitar', '1f3b8']]);
+add('jobs', [['doctor', '1f9d1_200d_2695'], ['vet', { group: [['1f9d1_200d_2695', 1], ['1f415', .8]] }], ['cook', '1f9d1_200d_1f373'],
+  ['farmer', '1f9d1_200d_1f33e'], ['firefighter', '1f9d1_200d_1f692'], ['police-officer', '1f46e'], ['pilot', '1f9d1_200d_2708'],
+  ['mechanic', '1f9d1_200d_1f527'], ['artist', '1f9d1_200d_1f3a8'], ['singer', '1f9d1_200d_1f3a4'], ['scientist', '1f9d1_200d_1f52c'],
+  ['builder', '1f477'], ['office-worker', '1f9d1_200d_1f4bc']]);
+add('town', [['hospital', '1f3e5'], ['bank', '1f3e6'], ['shop', '1f3ea'], ['supermarket', '1f6d2'], ['post-office', '1f3e4'], ['park', '1f3de'],
+  ['cinema', '1f3ac'], ['library', '1f4da'], ['restaurant', '1f37d'], ['church', '26ea'], ['museum', '1f3db'], ['playground', '1f6dd'],
+  ['station', '1f689'], ['bus-stop', '1f68f'],
+  ['bus', '1f68c'], ['taxi', '1f695'], ['tram', '1f68b'], ['ship', '1f6a2'], ['boat', '26f5'], ['helicopter', '1f681'], ['motorbike', '1f3cd'],
+  ['scooter', '1f6f4'], ['underground', '1f687'], ['lorry', '1f69a'], ['on-foot', '1f6b6']]);
+add('look', [['tall', { pair: '1f9cd', on: 'tall' }], ['short-person', { pair: '1f9cd', on: 'short' }], ['young', '1f9d2'], ['old', '1f475'],
+  ['curly-hair', '1f469_200d_1f9b1'], ['blond-hair', '1f471'], ['glasses', '1f453'], ['beard', '1f9d4'],
+  ['friendly', '1f917'], ['funny', '1f92a'], ['clever', '1f913'], ['shy', '1f633'], ['lazy', '1f9a5'], ['brave', '1f9b8'], ['kind', '1f970']]);
+add('health', [['headache', '1f915'], ['stomachache', '1f922'], ['toothache', { group: [['1f623', 1], ['1f9b7', .7]] }], ['a-cold', '1f927'],
+  ['a-temperature', '1f912'], ['a-cough', '1f637'], ['medicine', '1f48a'], ['plaster', '1fa79']]);
+add('wild', [['lion', '1f981'], ['tiger', '1f405'], ['elephant', '1f418'], ['monkey', '1f412'], ['giraffe', '1f992'], ['zebra', '1f993'],
+  ['crocodile', '1f40a'], ['snake', '1f40d'], ['bear', '1f43b'], ['hippo', '1f99b'], ['kangaroo', '1f998'], ['penguin', '1f427'],
+  ['parrot', '1f99c'], ['owl', '1f989'], ['fox', '1f98a'], ['frog', '1f438']]);
+[['twenty-five', '25'], ['thirty', '30'], ['thirty-seven', '37'], ['forty', '40'], ['forty-two', '42'], ['fifty', '50'], ['sixty', '60'],
+  ['sixty-eight', '68'], ['seventy', '70'], ['eighty', '80'], ['ninety', '90'], ['ninety-nine', '99'], ['one-hundred', '100']]
+  .forEach(([id, n]) => PICS[id] = { cat: 'hundred', numeral: n });
+
 async function png(code) {
   fs.mkdirSync(CACHE, { recursive: true });
   const f = path.join(CACHE, code + '.png');
@@ -103,7 +147,7 @@ async function draw(spec) {
     cx.restore();
   };
 
-  if (spec.e) put(await load(spec.img[0]), W / 2, H / 2 + (spec.dy || 0), spec.size || 400);
+  if (spec.e && !spec.cal) put(await load(spec.img[0]), W / 2, H / 2 + (spec.dy || 0), spec.size || 400);
   else if (spec.group) {
     const imgs = await Promise.all(spec.img.map(load));
     // neighbours overlap a little, so a group of four still fills the card
@@ -112,7 +156,15 @@ async function draw(spec) {
     spec.group.forEach(([, s], i) => { put(imgs[i], x + base * s / 2, H / 2 + base * (1 - s) / 3, base * s); x += base * s * step; });
   } else if (spec.pair) {
     const img = await load(spec.img[0]);
-    if (spec.on === 'big' || spec.on === 'small') {
+    if (spec.on === 'tall' || spec.on === 'short' && spec.pair === '1f9cd') {
+      // the same person stretched up and squashed down, side by side on one floor line
+      const person = (x, sy, faded) => {
+        cx.save(); shadow(true); if (faded) { cx.globalAlpha = .28; cx.filter = 'grayscale(1)'; }
+        cx.translate(x, 440); cx.scale(1, sy); cx.drawImage(img, -150, -300, 300, 300); cx.restore();
+      };
+      person(220, 1.35, spec.on !== 'tall');
+      person(440, .78, spec.on !== 'short');
+    } else if (spec.on === 'big' || spec.on === 'small') {
       put(img, 245, 250, 360, { faded: spec.on !== 'big' });
       put(img, 515, 330, 150, { faded: spec.on !== 'small' });
     } else { // the pencil lies flat (the emoji is drawn at 45°): a long one on top, a short one below, both from the same left edge
@@ -124,6 +176,38 @@ async function draw(spec) {
       flat(160, 470, spec.on !== 'long');
       flat(330, 200, spec.on !== 'short');
     }
+  } else if (spec.cal) {
+    // a page torn from a wall calendar, with the Polish name written on it
+    const x = 140, y = 50, w = 360, h = 390;
+    cx.save(); shadow(true); cx.fillStyle = '#fffdf8'; cx.beginPath(); cx.roundRect(x, y, w, h, 18); cx.fill(); cx.restore();
+    cx.save(); cx.beginPath(); cx.roundRect(x, y, w, h, 18); cx.clip(); cx.fillStyle = '#d9483b'; cx.fillRect(x, y, w, 96); cx.restore();
+    cx.fillStyle = '#5b5b5b'; for (const rx of [x + 90, x + w - 90]) { cx.beginPath(); cx.roundRect(rx - 9, y - 22, 18, 50, 9); cx.fill(); }
+    cx.fillStyle = '#fff'; cx.textAlign = 'center'; cx.textBaseline = 'middle';
+    cx.font = '44px "Patrick Hand"'; cx.fillText(spec.top, W / 2, y + 56);
+    cx.fillStyle = '#2c5440';
+    let size = 84; cx.font = `${size}px "Patrick Hand"`;
+    while (cx.measureText(spec.cal).width > w - 40) cx.font = `${size -= 4}px "Patrick Hand"`;
+    cx.fillText(spec.cal, W / 2, spec.img.length ? y + 175 : y + 240);
+    if (spec.img.length) put(await load(spec.img[0]), W / 2, y + 300, 140);
+  } else if (spec.clock) {
+    const [hh, mm] = spec.clock, r = 190, x = W / 2, y = H / 2;
+    cx.save(); shadow(true); cx.fillStyle = '#fffdf8'; cx.beginPath(); cx.arc(x, y, r, 0, 2 * Math.PI); cx.fill(); cx.restore();
+    cx.lineWidth = 12; cx.strokeStyle = '#2c5440'; cx.beginPath(); cx.arc(x, y, r - 6, 0, 2 * Math.PI); cx.stroke();
+    cx.fillStyle = '#2c5440'; cx.textAlign = 'center'; cx.textBaseline = 'middle'; cx.font = '40px "Patrick Hand"';
+    for (let i = 1; i <= 12; i++) { const a = i / 12 * 2 * Math.PI; cx.fillText(i, x + Math.sin(a) * (r - 46), y - Math.cos(a) * (r - 46) + 2); }
+    for (let i = 0; i < 60; i++) {
+      const a = i / 60 * 2 * Math.PI, l = i % 5 ? 8 : 0; if (!l) continue;
+      cx.lineWidth = 3; cx.beginPath(); cx.moveTo(x + Math.sin(a) * (r - 16), y - Math.cos(a) * (r - 16)); cx.lineTo(x + Math.sin(a) * (r - 16 - l), y - Math.cos(a) * (r - 16 - l)); cx.stroke();
+    }
+    const hand = (a, len, wd, col) => { cx.save(); cx.strokeStyle = col; cx.lineCap = 'round'; cx.lineWidth = wd; cx.beginPath(); cx.moveTo(x, y); cx.lineTo(x + Math.sin(a) * len, y - Math.cos(a) * len); cx.stroke(); cx.restore(); };
+    hand((hh % 12 + mm / 60) / 12 * 2 * Math.PI, r * .5, 16, '#2c5440');
+    hand(mm / 60 * 2 * Math.PI, r * .78, 9, '#d9483b');
+    cx.fillStyle = '#2c5440'; cx.beginPath(); cx.arc(x, y, 14, 0, 2 * Math.PI); cx.fill();
+  } else if (spec.numeral) {
+    cx.save(); cx.fillStyle = '#2c5440'; cx.textAlign = 'center'; cx.textBaseline = 'middle';
+    cx.font = `${spec.numeral.length > 2 ? 280 : 330}px "Patrick Hand"`;
+    cx.shadowColor = 'rgba(0,0,0,.15)'; cx.shadowOffsetY = 8; cx.shadowBlur = 10;
+    cx.fillText(spec.numeral, W / 2, H / 2 + 12); cx.restore();
   } else if (spec.num) {
     const star = await load(spec.img[0]);
     cx.save(); cx.fillStyle = '#2c5440'; cx.textAlign = 'center'; cx.textBaseline = 'middle';
