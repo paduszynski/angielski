@@ -292,7 +292,7 @@ footer{color:var(--chalk-soft);text-align:center;font-size:1rem;padding:8px 14px
 
 <header class="top">
   <div class="wrap">
-    <div class="brand chalk">Angielski<span class="ver" title="Wersja 2.8">2.8</span></div>
+    <div class="brand chalk">Angielski<span class="ver" title="Wersja 2.9">2.9</span></div>
     <span class="wallet" id="wallet"></span>
     <button class="menu-btn" id="menu-btn" type="button" aria-haspopup="true" aria-expanded="false" aria-controls="menu">
       <span class="menu-title" id="menu-title"></span>
@@ -406,7 +406,7 @@ footer{color:var(--chalk-soft);text-align:center;font-size:1rem;padding:8px 14px
 </main>
 
 <footer>
-  Angielski 2.8 · kliknij obrazek w „Moich słówkach”, żeby usłyszeć słowo · postęp zapisuje się w tej przeglądarce
+  Angielski 2.9 · kliknij obrazek w „Moich słówkach”, żeby usłyszeć słowo · postęp zapisuje się w tej przeglądarce
   <div id="sum-slot"></div>
   <details class="credits">
     <summary>Zdjęcia i ilustracje (autorzy i licencje)</summary>
@@ -913,7 +913,7 @@ const GRAMMAR = [
     ["What is this? It's ___ apple.", 'an', ['a'], 'Co to jest? To jest jabłko.', near('🍎')],
     ["___ is this? It's a ruler.", 'What', ['Whose', 'Where'], 'Co to jest? To jest linijka.', near('📏')],
   ] },
-  { id: 'poss', name: 'my / your / his / her…', rule: 'Przymiotniki dzierżawcze (czyje coś jest):<br>I → <b>my</b> (mój) · you → <b>your</b> (twój) · he → <b>his</b> (jego) · she → <b>her</b> (jej) · it → <b>its</b> (jego, jej – zwierzęcia albo rzeczy) – It\'s my bag.<br>we → <b>our</b> (nasz) · you → <b>your</b> (wasz) · they → <b>their</b> (ich) – They\'re our bags.', items: [
+  { id: 'poss', name: 'my / your / his / her', rule: 'Przymiotniki dzierżawcze (czyje coś jest):<br>I → <b>my</b> (mój) · you → <b>your</b> (twój) · he → <b>his</b> (jego) · she → <b>her</b> (jej) · it → <b>its</b> (jego, jej – zwierzęcia albo rzeczy) – It\'s my bag.<br>we → <b>our</b> (nasz) · you → <b>your</b> (wasz) · they → <b>their</b> (ich) – They\'re our bags.', items: [
     ["It's ___ bag. (moja)", 'my', ['your', 'her'], 'To moja torba.'],
     ["It's ___ bag. (twoja)", 'your', ['my', 'our'], 'To twoja torba.'],
     ["It's ___ bag. (jego)", 'his', ['her', 'its'], 'To jego torba.'],
@@ -933,7 +933,7 @@ const GRAMMAR = [
     ['Mr Smith is ___ English teacher.', 'our', ['we', 'us'], 'Pan Smith jest naszym nauczycielem angielskiego.'],
     ['Is that ___ house, Ben?', 'your', ['you', 'yours'], 'Czy to twój dom, Ben?'],
   ] },
-  { id: 'saxon', name: "czyje? ('s)", rule: 'Czyje? Dodajemy <b>\'s</b>: Ola\'s bag = torba Oli, my dad\'s car = samochód mojego taty.', items: [
+  { id: 'saxon', name: "Ola's ('s)", rule: 'Czyje? Dodajemy <b>\'s</b>: Ola\'s bag = torba Oli, my dad\'s car = samochód mojego taty.', items: [
     ['This is ___ bag. (torba Oli)', "Ola's", ['Olas', 'Ola'], 'To jest torba Oli.'],
     ['That is my ___ car. (samochód taty)', "dad's", ['dads', 'dad'], 'To jest samochód mojego taty.'],
     ["It's ___ dog. (pies Tomka)", "Tom's", ['Toms', 'Tom'], 'To jest pies Tomka.'],
@@ -1558,7 +1558,9 @@ const FISZKI = (() => {
 })();
 
 // ---------- sentence quiz: Gramatyka and Czasy, each with its own tab, sets and saved scores ----------
-function quiz({ tab, p, title, SETS, LS }) {
+// groups: [heading, set ids]; each set's button sits under its heading, and the heading names the cheat sheet too; 'all' = every set
+function quiz({ tab, p, title, SETS, LS, groups }) {
+  groups.forEach(([h, ids]) => ids.forEach(id => { if (id !== 'all') SETS.find(g => g.id === id).group = h; }));
   const panel = document.getElementById('tab-' + tab), $ = id => document.getElementById(p + id);
   panel.innerHTML = `    <div class="layout">
       <aside class="panel settings" aria-label="Ustawienia: ${title}">
@@ -1637,7 +1639,7 @@ function quiz({ tab, p, title, SETS, LS }) {
     const c = cur(); phase = 'question';
     const it = c.it;
     $('rule-body').innerHTML = it.set.rule;
-    $('rule-name').textContent = it.set.name;
+    $('rule-name').textContent = it.set.group + ': ' + it.set.name;
     $('sent').innerHTML = (c.retry ? '<span class="badge">Jeszcze raz</span>' : '') + it.q.replace('___', '<span class="gap" id="' + p + 'gap">___</span>').replace(/\((.*?)\)/, '<small>($1)</small>');
     $('pic').textContent = it.pic || ''; $('pic').hidden = !it.pic;
     $('pl').textContent = it.pl; $('pl').hidden = S.pl !== 'on';
@@ -1711,7 +1713,8 @@ function quiz({ tab, p, title, SETS, LS }) {
     else if (e.key === 'Enter' && (phase === 'ok' || phase === 'bad')) { e.preventDefault(); next(); }
   });
 
-  $('set-seg').innerHTML = [...SETS.map(g => [g.id, g.name]), ['all', 'Wszystko']].map(([v, l]) => `<button type="button" data-v="${v}">${l}</button>`).join('');
+  const btn = (v, l) => `<button type="button" data-v="${v}">${l}</button>`;
+  $('set-seg').innerHTML = groups.map(([h, ids]) => `<span class="seg-group">${h}</span>` + ids.map(id => id === 'all' ? btn('all', 'Wszystko naraz') : btn(id, SETS.find(g => g.id === id).name)).join('')).join('');
   const segs = { 'set-seg': 'set', 'size-seg': 'size', 'pl-seg': 'pl' };
   function renderSettings() {
     for (const [id, k] of Object.entries(segs)) $(id).querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.v === S[k])));
@@ -1726,8 +1729,19 @@ function quiz({ tab, p, title, SETS, LS }) {
   renderSettings();
   newRound();
 }
-quiz({ tab: 'gramatyka', p: 'g-', title: 'Gramatyka', SETS: GRAMMAR, LS: 'angielski.gramatyka.v1' });
-quiz({ tab: 'czasy', p: 'c-', title: 'Czasy', SETS: TENSES, LS: 'angielski.czasy.v1' });
+quiz({ tab: 'gramatyka', p: 'g-', title: 'Gramatyka', SETS: GRAMMAR, LS: 'angielski.gramatyka.v1', groups: [
+  ['Być, mieć, umieć', ['be', 'have', 'can', 'there']],
+  ['A / an i liczba mnoga', ['an', 'plural']],
+  ['Zaimki wskazujące (ten, te, tamten)', ['this', 'what']],
+  ['Czyje to? (dzierżawcze, \'s, whose)', ['poss', 'saxon', 'whose']],
+  ['Mieszanka', ['all']],
+] });
+quiz({ tab: 'czasy', p: 'c-', title: 'Czasy', SETS: TENSES, LS: 'angielski.czasy.v1', groups: [
+  ['Teraz i zwykle (teraźniejszy)', ['simple', 'do', 'ing', 'which']],
+  ['Wczoraj (przeszły)', ['was', 'ed', 'irr', 'did']],
+  ['Plany (przyszły)', ['going']],
+  ['Wszystkie czasy', ['when', 'all']],
+] });
 
 // ---------- menu (burger) ----------
 (() => {
