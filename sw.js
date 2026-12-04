@@ -1,5 +1,5 @@
 // Angielski service worker: works offline, always tries the network first for the app itself.
-const CACHE = 'angielski-2.7';
+const CACHE = 'angielski-2.8';
 const ASSETS = ['./', './index.html', './manifest.webmanifest', './skarbonka.js', './icons/icon-192.png', './icons/icon-512.png', './icons/maskable-512.png', './icons/apple-touch-icon.png',
   './img/a-cold.webp','./img/a-cough.webp','./img/a-temperature.webp','./img/angry.webp','./img/apple.webp','./img/april.webp','./img/arm.webp',
   './img/art.webp','./img/artist.webp','./img/august.webp','./img/autumn.webp','./img/baby.webp','./img/ball.webp','./img/balloon.webp',

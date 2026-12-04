@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Angielski – fiszki dla dzieci</title>
 <meta name="version" content="2.1">
-<meta name="description" content="Angielski – fiszki z obrazkami i wymową dla dzieci z klas 1–4: słówka z obrazkami, pisanie i dyktando, gramatyka (am/is/are, has got, can, there is) i czasy (Present Simple, Present Continuous, Past Simple, going to).">
+<meta name="description" content="Angielski – fiszki z obrazkami i wymową dla dzieci z klas 1–4: słówka z obrazkami, pisanie i dyktando, gramatyka (am/is/are, has got, can, there is, this/these, my/your, whose) i czasy (Present Simple, Present Continuous, Past Simple, going to).">
 <meta name="theme-color" content="#2c5440">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
@@ -210,6 +210,7 @@ kbd{font-family:inherit;border:1.5px solid var(--chalk-soft);border-bottom-width
 .qcard.ok{border-color:var(--green)} .qcard.bad{border-color:var(--pink)}
 .qcard.ok .fb{color:var(--green)} .qcard.bad .fb{color:var(--pink)}
 .qsent{margin:0;font-size:clamp(1.8rem,7vw,2.7rem);line-height:1.25;text-shadow:0 0 1px rgba(244,241,230,.5)}
+.qpic{margin:0;font-size:clamp(1.9rem,8vw,2.8rem);line-height:1;white-space:nowrap;color:var(--chalk-soft)}
 .qsent small{font-size:.55em;color:var(--chalk-soft)}
 .gap{display:inline-block;min-width:3ch;padding:0 6px;border-bottom:3px solid var(--yellow);color:var(--yellow)}
 .gap.ok{color:var(--green);border-color:var(--green)} .gap.bad{color:var(--pink);border-color:var(--pink)}
@@ -291,7 +292,7 @@ footer{color:var(--chalk-soft);text-align:center;font-size:1rem;padding:8px 14px
 
 <header class="top">
   <div class="wrap">
-    <div class="brand chalk">Angielski<span class="ver" title="Wersja 2.7">2.7</span></div>
+    <div class="brand chalk">Angielski<span class="ver" title="Wersja 2.8">2.8</span></div>
     <span class="wallet" id="wallet"></span>
     <button class="menu-btn" id="menu-btn" type="button" aria-haspopup="true" aria-expanded="false" aria-controls="menu">
       <span class="menu-title" id="menu-title"></span>
@@ -405,7 +406,7 @@ footer{color:var(--chalk-soft);text-align:center;font-size:1rem;padding:8px 14px
 </main>
 
 <footer>
-  Angielski 2.7 · kliknij obrazek w „Moich słówkach”, żeby usłyszeć słowo · postęp zapisuje się w tej przeglądarce
+  Angielski 2.8 · kliknij obrazek w „Moich słówkach”, żeby usłyszeć słowo · postęp zapisuje się w tej przeglądarce
   <div id="sum-slot"></div>
   <details class="credits">
     <summary>Zdjęcia i ilustracje (autorzy i licencje)</summary>
@@ -791,7 +792,9 @@ WORDS.forEach(w => { w.id = w.id || w.en; w.cat = TOPICS.find(t => t.id === w.to
 const img = w => `img/${w.id}.webp`;
 
 // ---------- grammar: sentences with a gap ----------
-// item: [sentence with ___, right answer, wrong answers, Polish]; a note in (brackets) is shown but not read aloud
+// item: [sentence with ___, right answer, wrong answers, Polish, picture?]; a note in (brackets) is shown but not read aloud
+// picture for this / these / that / those, like the notebook's x→• table: 👉 is me, the things are near or far
+const near = (e, n = 1) => '👉' + e.repeat(n), far = (e, n = 1) => '👉 · · · · ' + e.repeat(n);
 const GRAMMAR = [
   { id: 'be', name: 'am / is / are', rule: '<b>I</b> → am · <b>he / she / it</b> → is · <b>you / we / they</b> → are.<br>Przeczenie: am not, isn\'t, aren\'t. Pytanie: Am I…? Is she…? Are you…?', items: [
     ['I ___ ten years old.', 'am', ['is', 'are'], 'Mam dziesięć lat.'],
@@ -878,7 +881,46 @@ const GRAMMAR = [
     ['one watch, two ___', 'watches', ['watchs'], 'jeden zegarek, dwa zegarki'],
     ['one strawberry, ten ___', 'strawberries', ['strawberrys'], 'jedna truskawka, dziesięć truskawek'],
   ] },
-  { id: 'poss', name: 'my / his / her', rule: '<b>I</b> → my · <b>you</b> → your · <b>he</b> → his · <b>she</b> → her · <b>it</b> → its · <b>we</b> → our · <b>they</b> → their.', items: [
+  { id: 'this', name: 'this / these / that / those', rule: '👉 to ja, 🐱 to rzecz, którą pokazuję.<br><b>this</b> 👉🐱 ten (blisko) – This is a cat.<br><b>these</b> 👉🐱🐱🐱 te (blisko, kilka) – These are cats.<br><b>that</b> 👉 · · · · 🐱 tamten (daleko) – That is a cat.<br><b>those</b> 👉 · · · · 🐱🐱🐱 tamte (daleko, kilka) – Those are cats.', items: [
+    ['___ is a cat.', 'This', ['These', 'That'], 'To jest kot.', near('🐱')],
+    ['___ are cats.', 'These', ['This', 'Those'], 'To są koty.', near('🐱', 3)],
+    ['___ is a cat.', 'That', ['This', 'Those'], 'Tamto to kot.', far('🐱')],
+    ['___ are cats.', 'Those', ['That', 'These'], 'Tamte to koty.', far('🐱', 3)],
+    ['This ___ my book.', 'is', ['are'], 'To jest moja książka.', near('📕')],
+    ['These ___ my shoes.', 'are', ['is'], 'To są moje buty.', near('👟', 2)],
+    ['That ___ a big house.', 'is', ['are'], 'Tamto to duży dom.', far('🏠')],
+    ['Those ___ my friends.', 'are', ['is'], 'Tamci to moi przyjaciele.', far('🧒', 3)],
+    ['___ is my dog, Rex.', 'This', ['These', 'Those'], 'To jest mój pies, Reks.', near('🐶')],
+    ['Are ___ your keys?', 'these', ['this', 'that'], 'Czy to twoje klucze?', near('🔑', 2)],
+    ['Is ___ your pen?', 'this', ['these', 'those'], 'Czy to twój długopis?', near('🖊️')],
+    ['Look at ___ bird in the sky!', 'that', ['this', 'those'], 'Popatrz na tamtego ptaka na niebie!', far('🐦')],
+    ['___ apples are very good.', 'These', ['This', 'Those'], 'Te jabłka są bardzo dobre.', near('🍎', 3)],
+    ['I like ___ trees over there.', 'those', ['that', 'these'], 'Lubię tamte drzewa.', far('🌳', 3)],
+    ['___ stars are beautiful.', 'Those', ['That', 'These'], 'Tamte gwiazdy są piękne.', far('⭐', 3)],
+    ['___ is my mum over there.', 'That', ['This', 'Those'], 'Tam jest moja mama.', far('👩')],
+  ] },
+  { id: 'what', name: 'What is this?', rule: 'Jedna rzecz: <b>What is this?</b> (blisko) · <b>What is that?</b> (daleko) → <b>It\'s</b> a pen.<br>Kilka rzeczy: <b>What are these?</b> (blisko) · <b>What are those?</b> (daleko) → <b>They\'re</b> pens.', items: [
+    ['What ___ this?', 'is', ['are'], 'Co to jest?', near('🎁')],
+    ['What ___ these?', 'are', ['is'], 'Co to jest? (te rzeczy tutaj)', near('🎁', 3)],
+    ['What ___ those?', 'are', ['is'], 'Co to jest? (tamte rzeczy)', far('📦', 3)],
+    ['What is ___?', 'that', ['those', 'these'], 'Co to jest? (tamto)', far('🎈')],
+    ['What are ___?', 'these', ['this', 'that'], 'Co to jest? (te rzeczy tutaj)', near('🧸', 2)],
+    ['What is this? ___ a pencil.', "It's", ["They're"], 'Co to jest? To jest ołówek.', near('✏️')],
+    ['What are these? ___ pencils.', "They're", ["It's"], 'Co to jest? To są ołówki.', near('✏️', 3)],
+    ['What is that? ___ an owl.', "It's", ["They're"], 'Co to jest? To jest sowa.', far('🦉')],
+    ['What are those? ___ birds.', "They're", ["It's"], 'Co to jest? To są ptaki.', far('🐦', 3)],
+    ["What are these? They're ___.", 'books', ['a book'], 'Co to jest? To są książki.', near('📕', 3)],
+    ["What is this? It's ___ apple.", 'an', ['a'], 'Co to jest? To jest jabłko.', near('🍎')],
+    ["___ is this? It's a ruler.", 'What', ['Whose', 'Where'], 'Co to jest? To jest linijka.', near('📏')],
+  ] },
+  { id: 'poss', name: 'my / your / his / her…', rule: 'Przymiotniki dzierżawcze (czyje coś jest):<br>I → <b>my</b> (mój) · you → <b>your</b> (twój) · he → <b>his</b> (jego) · she → <b>her</b> (jej) · it → <b>its</b> (jego, jej – zwierzęcia albo rzeczy) – It\'s my bag.<br>we → <b>our</b> (nasz) · you → <b>your</b> (wasz) · they → <b>their</b> (ich) – They\'re our bags.', items: [
+    ["It's ___ bag. (moja)", 'my', ['your', 'her'], 'To moja torba.'],
+    ["It's ___ bag. (twoja)", 'your', ['my', 'our'], 'To twoja torba.'],
+    ["It's ___ bag. (jego)", 'his', ['her', 'its'], 'To jego torba.'],
+    ["It's ___ bag. (jej)", 'her', ['his', 'their'], 'To jej torba.'],
+    ["They're ___ bags. (nasze)", 'our', ['their', 'your'], 'To nasze torby.'],
+    ["They're ___ bags. (wasze)", 'your', ['our', 'their'], 'To wasze torby.'],
+    ["They're ___ bags. (ich)", 'their', ['our', 'his'], 'To ich torby.'],
     ['This is Tom. ___ bag is blue.', 'His', ['Her', 'Their'], 'To jest Tomek. Jego torba jest niebieska.'],
     ['This is Ola. ___ cat is black.', 'Her', ['His', 'My'], 'To jest Ola. Jej kot jest czarny.'],
     ["I've got a dog. ___ dog is small.", 'My', ['Your', 'Her'], 'Mam psa. Mój pies jest mały.'],
@@ -887,6 +929,7 @@ const GRAMMAR = [
     ['Kasia, is this ___ pen?', 'your', ['my', 'her'], 'Kasiu, czy to twój długopis?'],
     ['My brother and I share ___ bedroom.', 'our', ['their', 'your'], 'Mój brat i ja mamy wspólną sypialnię.'],
     ['The dog is eating ___ food.', 'its', ["it's", 'his'], 'Pies je swoje jedzenie.'],
+    ['This is my bike. ___ colour is red.', 'Its', ["It's", 'His'], 'To mój rower. Jego kolor to czerwony.'],
     ['Mr Smith is ___ English teacher.', 'our', ['we', 'us'], 'Pan Smith jest naszym nauczycielem angielskiego.'],
     ['Is that ___ house, Ben?', 'your', ['you', 'yours'], 'Czy to twój dom, Ben?'],
   ] },
@@ -899,16 +942,25 @@ const GRAMMAR = [
     ["Where is ___ book? (książka Kasi)", "Kasia's", ['Kasias', 'Kasia'], 'Gdzie jest książka Kasi?'],
     ["My ___ house is big. (dom babci)", "grandma's", ['grandmas', 'grandma'], 'Dom mojej babci jest duży.'],
     ["The ___ tail is long. (ogon kota)", "cat's", ['cats', 'cat'], 'Ogon kota jest długi.'],
+    ["It's ___ purse. (portmonetka Mani)", "Mania's", ['Manias', 'Mania'], 'To jest portmonetka Mani.'],
+    ["They're ___ pendrives. (pendrive'y Kate)", "Kate's", ['Kates', 'Kate'], "To są pendrive'y Kate."],
   ] },
-  { id: 'this', name: 'this / that', rule: '<b>this</b> – ten (blisko) · <b>these</b> – te (blisko, kilka) · <b>that</b> – tamten (daleko) · <b>those</b> – tamte (daleko, kilka).', items: [
-    ['___ is my book. (blisko)', 'This', ['These', 'That'], 'To jest moja książka.'],
-    ['___ are my shoes. (blisko)', 'These', ['This', 'Those'], 'To są moje buty.'],
-    ['Look at ___ bird in the sky! (daleko)', 'that', ['this', 'those'], 'Popatrz na tamtego ptaka na niebie!'],
-    ['___ are my friends over there. (daleko)', 'Those', ['That', 'These'], 'Tamci tam to moi przyjaciele.'],
-    ['Is ___ your pen? (blisko)', 'this', ['these', 'those'], 'Czy to twój długopis?'],
-    ['I like ___ trees over there.', 'those', ['that', 'these'], 'Lubię tamte drzewa.'],
-    ['___ apples are very good. (blisko)', 'These', ['This', 'That'], 'Te jabłka są bardzo dobre.'],
-    ["What's ___? (daleko)", 'that', ['those', 'these'], 'Co to jest (tam)?'],
+  { id: 'whose', name: 'Whose…?', rule: '<b>Whose</b> = czyj? czyja? czyje?<br>Jedna rzecz: <b>Whose</b> bag <b>is this</b>? – <b>It\'s</b> Kasia\'s bag. / It\'s my bag.<br>Kilka rzeczy: <b>Whose</b> bags <b>are they</b>? – <b>They\'re</b> Tom\'s bags. / They\'re my bags.', items: [
+    ['___ purse is this?', 'Whose', ['Who', 'What'], 'Czyja to portmonetka?'],
+    ['Whose purse ___ this?', 'is', ['are'], 'Czyja to portmonetka?'],
+    ['Whose keys ___ they?', 'are', ['is'], 'Czyje to klucze?'],
+    ['Whose books ___ these?', 'are', ['is'], 'Czyje to są książki?'],
+    ['Whose ___ is this?', 'bike', ['bikes'], 'Czyj to rower?'],
+    ['Whose ___ are they?', 'shoes', ['shoe'], 'Czyje to buty?'],
+    ["Whose purse is this? ___ Mania's purse.", "It's", ["They're"], 'Czyja to portmonetka? To portmonetka Mani.'],
+    ["Whose pendrives are they? ___ Kate's pendrives.", "They're", ["It's"], "Czyje to pendrive'y? To pendrive'y Kate."],
+    ['Whose dog is that? ___ our dog.', "It's", ["They're"], 'Czyj to pies? To nasz pies.'],
+    ["Whose umbrella is this? It's ___ umbrella. (mój)", 'my', ['me', 'I'], 'Czyj to parasol? To mój parasol.'],
+    ["Whose keys are they? They're ___ keys. (Tomka)", "Tom's", ['Toms', 'Tom'], 'Czyje to klucze? To klucze Tomka.'],
+    ["Whose bag is this? It's ___ bag. (Kasi)", "Kasia's", ['Kasias', 'Kasia'], 'Czyja to torba? To torba Kasi.'],
+    ["Whose pencils are these? They're ___ pencils. (jej)", 'her', ['his', 'she'], 'Czyje to ołówki? To jej ołówki.'],
+    ["Whose ball is this? It's ___ ball. (jego)", 'his', ['her', 'he'], 'Czyja to piłka? To jego piłka.'],
+    ["Whose toys are they? They're ___ toys. (ich)", 'their', ['they', 'our'], 'Czyje to zabawki? To ich zabawki.'],
   ] },
 ];
 
@@ -1546,6 +1598,7 @@ function quiz({ tab, p, title, SETS, LS }) {
         <div class="play" id="${p}play">
           <details class="rule" id="${p}rule" open><summary>Ściąga: <span id="${p}rule-name"></span></summary><p id="${p}rule-body"></p></details>
           <div class="qcard" id="${p}card" aria-live="polite">
+            <p class="qpic" id="${p}pic" aria-hidden="true"></p>
             <p class="qsent" id="${p}sent"></p>
             <p class="pl" id="${p}pl"></p>
             <p class="fb" id="${p}fb"></p>
@@ -1565,7 +1618,7 @@ function quiz({ tab, p, title, SETS, LS }) {
   if (S.set !== 'all' && !SETS.some(g => g.id === S.set)) S.set = SETS[0].id;
   const PRAISE = ['Brawo!', 'Super!', 'Świetnie!', 'Well done!', 'Great!', 'Tak jest!', 'Good job!'];
   const shuffle = a => { for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
-  const ITEMS = SETS.flatMap(g => g.items.map(([q, a, wrong, pl]) => ({ q, a, wrong, pl, set: g })));
+  const ITEMS = SETS.flatMap(g => g.items.map(([q, a, wrong, pl, pic]) => ({ q, a, wrong, pl, pic, set: g })));
   const spoken = it => it.q.replace(/\s*\(.*?\)/g, '').replace('___', it.a);
 
   let R = null, phase = 'question', timer = null;
@@ -1586,6 +1639,7 @@ function quiz({ tab, p, title, SETS, LS }) {
     $('rule-body').innerHTML = it.set.rule;
     $('rule-name').textContent = it.set.name;
     $('sent').innerHTML = (c.retry ? '<span class="badge">Jeszcze raz</span>' : '') + it.q.replace('___', '<span class="gap" id="' + p + 'gap">___</span>').replace(/\((.*?)\)/, '<small>($1)</small>');
+    $('pic').textContent = it.pic || ''; $('pic').hidden = !it.pic;
     $('pl').textContent = it.pl; $('pl').hidden = S.pl !== 'on';
     $('fb').textContent = '';
     $('card').classList.remove('ok', 'bad');
