@@ -218,6 +218,7 @@ kbd{font-family:inherit;border:1.5px solid var(--chalk-soft);border-bottom-width
 .opts .btn{max-width:none;flex:1 1 140px}
 .opts .btn.ok{border-color:var(--green);color:var(--green)} .opts .btn.bad{border-color:var(--pink);color:var(--pink)}
 .opts .btn:disabled{cursor:default}
+.opts .btn.next{flex-basis:100%}
 .g-mistakes{list-style:none;padding:0;margin:0 0 8px;display:flex;flex-direction:column;gap:4px}
 .g-mistakes .link{color:var(--pink);font-size:1.15rem}
 
@@ -290,7 +291,7 @@ footer{color:var(--chalk-soft);text-align:center;font-size:1rem;padding:8px 14px
 
 <header class="top">
   <div class="wrap">
-    <div class="brand chalk">Angielski<span class="ver" title="Wersja 2.10">2.10</span></div>
+    <div class="brand chalk">Angielski<span class="ver" title="Wersja 2.11">2.11</span></div>
     <span class="wallet" id="wallet"></span>
     <button class="menu-btn" id="menu-btn" type="button" aria-haspopup="true" aria-expanded="false" aria-controls="menu">
       <span class="menu-title" id="menu-title"></span>
@@ -404,7 +405,7 @@ footer{color:var(--chalk-soft);text-align:center;font-size:1rem;padding:8px 14px
 </main>
 
 <footer>
-  Angielski 2.10 · kliknij obrazek w „Moich słówkach”, żeby usłyszeć słowo · postęp zapisuje się w tej przeglądarce
+  Angielski 2.11 · kliknij obrazek w „Moich słówkach”, żeby usłyszeć słowo · postęp zapisuje się w tej przeglądarce
   <div id="sum-slot"></div>
   <details class="credits">
     <summary>Zdjęcia i ilustracje (autorzy i licencje)</summary>
@@ -1621,9 +1622,8 @@ function quiz({ tab, p, title, SETS, LS, groups }) {
   const ITEMS = SETS.flatMap(g => g.items.map(([q, a, wrong, pl, pic]) => ({ q, a, wrong, pl, pic, set: g })));
   const spoken = it => it.q.replace(/\s*\(.*?\)/g, '').replace('___', it.a);
 
-  let R = null, phase = 'question', timer = null;
+  let R = null, phase = 'question';
   function newRound(items) {
-    clearTimeout(timer);
     const pool = items || shuffle(ITEMS.filter(it => S.set === 'all' || it.set.id === S.set));
     STARS && STARS.newSet();
     R = { queue: pool.slice(0, S.size === 'all' ? pool.length : +S.size).map(it => ({ it, retry: false })), ok: 0, bad: 0, streak: 0, best: 0,
@@ -1671,11 +1671,13 @@ function quiz({ tab, p, title, SETS, LS, groups }) {
     if (!ok) { $('rule').open = true; $('card').classList.add('shake'); setTimeout(() => $('card').classList.remove('shake'), 450); }
     speech.say(spoken(it));
     stats();
+    // no auto-advance: the child reads the sentence and the speech finishes, then taps Dalej (or Enter)
+    const go = document.createElement('button');
+    go.type = 'button'; go.className = 'btn primary next'; go.textContent = 'Dalej →'; go.onclick = next;
+    $('opts').append(go);
     $('hint').innerHTML = '<kbd>Enter</kbd> dalej';
-    timer = setTimeout(next, ok ? 1500 : 3500);
   }
   function next() {
-    clearTimeout(timer);
     if (phase !== 'ok' && phase !== 'bad') return;
     const c = R.queue.shift();
     if (phase === 'bad') R.queue.splice(Math.min(3, R.queue.length), 0, { it: c.it, retry: true });
