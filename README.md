@@ -3,7 +3,7 @@
 Fiszki z angielskiego dla dzieci (klasy 1–4): https://paduszynski.github.io/angielski/
 
 Moduły:
-- **Fiszki**: obrazek, słówko i wymowa (synteza mowy en-GB). Tryby: obrazek → słówko, **ABCD** (obrazek i 4 słówka do wyboru, złe odpowiedzi z tego samego tematu), słówko → obrazek, posłuchaj i zgadnij, **Napisz** (obrazek i polskie słowo → wpisz po angielsku, sprawdza pisownię i pokazuje błędne litery) i **Dyktando** (posłuchaj i napisz). Błędne fiszki wracają w tej samej rundzie, postęp zapisuje się w przeglądarce.
+- **Fiszki**: obrazek, słówko i wymowa (synteza mowy en-GB). Tryby: obrazek → słówko, **ABCD** (obrazek i 4 słówka do wyboru, każde z przyciskiem odsłuchu; złe odpowiedzi z tego samego tematu), słówko → obrazek, posłuchaj i zgadnij, **Napisz** (obrazek i polskie słowo → wpisz po angielsku, sprawdza pisownię i pokazuje błędne litery) i **Dyktando** (posłuchaj i napisz). Błędne fiszki wracają w tej samej rundzie, postęp zapisuje się w przeglądarce.
 - **Gramatyka**: zdania z luką i 2–3 odpowiedziami, ze ściągą z regułą: am/is/are, have/has got, can/can't, there is/are, a/an, liczba mnoga, my/his/her, 's, this/that (`GRAMMAR` w `index.html`).
 - **Czasy**: ten sam quiz dla czasów: Present Simple, do/does, Present Continuous, Simple czy Continuous?, was/were, Past Simple (-ed, nieregularne, did/didn't), going to i „Który czas?” (`TENSES` w `index.html`).
 

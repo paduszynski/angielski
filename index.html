@@ -232,8 +232,12 @@ kbd{font-family:inherit;border:1.5px solid var(--chalk-soft);border-bottom-width
 .mistakes button{border:2px solid var(--pink);background:transparent;color:var(--pink);border-radius:52% 46% 55% 47%;padding:2px 14px;font-size:1.3rem}
 .summary .actions{min-height:0}
 .actions.abcd{flex-wrap:wrap;gap:10px}
-.actions.abcd .btn{max-width:none;flex:1 1 calc(50% - 10px);min-width:0}
-@media (min-width:960px){.actions.abcd .btn{flex-basis:calc(25% - 10px)}}
+.actions.abcd .pick{position:relative;display:flex;flex:1 1 calc(50% - 10px);min-width:0}
+/* the speaker sits inside the answer's frame, on the right; a sibling, not a child: a button can't hold a button */
+.actions.abcd .btn{max-width:none;width:100%;min-width:0;padding:6px 50px 6px 10px;font-size:1.25rem;line-height:1.15}
+.actions.abcd .say{position:absolute;right:7px;top:50%;transform:translateY(-50%);width:38px;height:38px;border-width:1.5px}
+.actions.abcd .say svg{width:19px;height:19px}
+.actions.abcd .say:active{transform:translateY(-50%) scale(.94)}
 .actions.abcd .btn kbd{font-size:.8em;margin-right:6px;color:var(--chalk-soft)}
 .actions.abcd .btn.ok{border-color:var(--green);color:var(--green)} .actions.abcd .btn.bad{border-color:var(--pink);color:var(--pink)}
 .actions.abcd .btn:disabled{cursor:default}
@@ -288,7 +292,7 @@ footer{color:var(--chalk-soft);text-align:center;font-size:1rem;padding:8px 14px
 
 <header class="top">
   <div class="wrap">
-    <div class="brand chalk"><span class="logo">Ab</span>Angielski<span class="ver" title="Wersja 2.4">2.4</span></div>
+    <div class="brand chalk"><span class="logo">Ab</span>Angielski<span class="ver" title="Wersja 2.5">2.5</span></div>
     <span class="wallet" id="wallet"></span>
     <button class="menu-btn" id="menu-btn" type="button" aria-haspopup="true" aria-expanded="false" aria-controls="menu">
       <span class="menu-title" id="menu-title"></span>
@@ -402,7 +406,7 @@ footer{color:var(--chalk-soft);text-align:center;font-size:1rem;padding:8px 14px
 </main>
 
 <footer>
-  Angielski 2.4 · kliknij obrazek w „Moich słówkach”, żeby usłyszeć słowo · postęp zapisuje się w tej przeglądarce
+  Angielski 2.5 · kliknij obrazek w „Moich słówkach”, żeby usłyszeć słowo · postęp zapisuje się w tej przeglądarce
   <div id="sum-slot"></div>
   <details class="credits">
     <summary>Zdjęcia i ilustracje (autorzy i licencje)</summary>
@@ -1307,11 +1311,14 @@ const FISZKI = (() => {
     a.classList.toggle('abcd', S.mode === 'abcd');
     if (S.mode === 'abcd' && c && c.opts && phase !== 'summary') {
       // the answers stay after the pick, marked: green = right, pink = the wrong pick
+      // each answer has its own speaker: listening never picks it
       c.opts.forEach((o, i) => {
-        const b = btn('', '', () => choose(i));
+        const pick = document.createElement('div'), b = btn('', '', () => choose(i));
+        pick.className = 'pick';
         b.innerHTML = `<kbd>${'ABCD'[i]}</kbd>${esc(o)}`;
         if (phase !== 'question') { b.disabled = true; if (o === c.w.en) b.classList.add('ok'); else if (o === c.chosen) b.classList.add('bad'); }
-        a.append(b);
+        pick.append(b); pick.insertAdjacentHTML('beforeend', sayBtn(esc(o)));
+        a.append(pick);
       });
       hint.innerHTML = phase === 'question' ? 'Kliknij słówko albo naciśnij <kbd>A</kbd> <kbd>B</kbd> <kbd>C</kbd> <kbd>D</kbd>' : '<kbd>Enter</kbd> dalej';
     } else if (writing()) {
