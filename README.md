@@ -8,7 +8,7 @@ Moduły:
 
 Gwiazdki: „Umiem!” (po odwróceniu karty) i skończona runda dodają ★ do wspólnej skarbonki (`skarbonka.js`, kopia z [naukagry](https://paduszynski.github.io/naukagry/)). W stopce „📊 Podsumowanie dla rodzica”: co dziecko robiło danego dnia i w ostatnich 7 dniach, plus zapis i wczytanie kopii postępów z pliku; pigułka w nagłówku i „Gry ★” w menu prowadzą do gier.
 
-Tematy (wybór w ustawieniach, każdy temat ma swoje słówka i swoje „Moje słówka”), ułożone jak w podręcznikach:
+Tematy (wybór w menu ☰ pod „Fiszki”, każdy temat ma swoje słówka i swoje „Moje słówka”), ułożone jak w podręcznikach:
 - **Klasy 1–3**: Zwierzęta (na farmie, małe zwierzątka), Szkoła, Kolory, Liczby (1–10, 11–20), Rodzina, Części ciała, Ubrania, Jedzenie (owoce i warzywa, na talerzu), Zabawki, Pogoda (pogoda, pory roku), Jaki? Jaka? (przeciwieństwa, uczucia) oraz I am, you are (czasownik *to be* z zaimkami osobowymi).
 - **Klasa 4**: Dom, Mój dzień, Dni/miesiące/godziny, Przedmioty szkolne, Sport i hobby, Zawody, Miasto i transport, Wygląd i charakter, Zdrowie, Dzikie zwierzęta, Liczby do 100.
 
