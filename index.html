@@ -238,7 +238,6 @@ kbd{font-family:inherit;border:1.5px solid var(--chalk-soft);border-bottom-width
 .actions.abcd .say{position:absolute;right:7px;top:50%;transform:translateY(-50%);width:38px;height:38px;border-width:1.5px}
 .actions.abcd .say svg{width:19px;height:19px}
 .actions.abcd .say:active{transform:translateY(-50%) scale(.94)}
-.actions.abcd .btn kbd{font-size:.8em;margin-right:6px;color:var(--chalk-soft)}
 .actions.abcd .btn.ok{border-color:var(--green);color:var(--green)} .actions.abcd .btn.bad{border-color:var(--pink);color:var(--pink)}
 .actions.abcd .btn:disabled{cursor:default}
 
@@ -292,7 +291,7 @@ footer{color:var(--chalk-soft);text-align:center;font-size:1rem;padding:8px 14px
 
 <header class="top">
   <div class="wrap">
-    <div class="brand chalk"><span class="logo">Ab</span>Angielski<span class="ver" title="Wersja 2.5">2.5</span></div>
+    <div class="brand chalk"><span class="logo">Ab</span>Angielski<span class="ver" title="Wersja 2.6">2.6</span></div>
     <span class="wallet" id="wallet"></span>
     <button class="menu-btn" id="menu-btn" type="button" aria-haspopup="true" aria-expanded="false" aria-controls="menu">
       <span class="menu-title" id="menu-title"></span>
@@ -406,7 +405,7 @@ footer{color:var(--chalk-soft);text-align:center;font-size:1rem;padding:8px 14px
 </main>
 
 <footer>
-  Angielski 2.5 · kliknij obrazek w „Moich słówkach”, żeby usłyszeć słowo · postęp zapisuje się w tej przeglądarce
+  Angielski 2.6 · kliknij obrazek w „Moich słówkach”, żeby usłyszeć słowo · postęp zapisuje się w tej przeglądarce
   <div id="sum-slot"></div>
   <details class="credits">
     <summary>Zdjęcia i ilustracje (autorzy i licencje)</summary>
@@ -1315,12 +1314,12 @@ const FISZKI = (() => {
       c.opts.forEach((o, i) => {
         const pick = document.createElement('div'), b = btn('', '', () => choose(i));
         pick.className = 'pick';
-        b.innerHTML = `<kbd>${'ABCD'[i]}</kbd>${esc(o)}`;
+        b.textContent = o;
         if (phase !== 'question') { b.disabled = true; if (o === c.w.en) b.classList.add('ok'); else if (o === c.chosen) b.classList.add('bad'); }
         pick.append(b); pick.insertAdjacentHTML('beforeend', sayBtn(esc(o)));
         a.append(pick);
       });
-      hint.innerHTML = phase === 'question' ? 'Kliknij słówko albo naciśnij <kbd>A</kbd> <kbd>B</kbd> <kbd>C</kbd> <kbd>D</kbd>' : '<kbd>Enter</kbd> dalej';
+      hint.innerHTML = phase === 'question' ? 'Kliknij słówko · głośniczek czyta je na głos' : '<kbd>Enter</kbd> dalej';
     } else if (writing()) {
       if (phase === 'question') { a.append(btn('Nie wiem', 'bad', giveUp)); hint.innerHTML = 'Wpisz słowo i naciśnij <kbd>Enter</kbd>'; }
       else if (phase === 'ok' || phase === 'bad') { a.append(btn('Dalej →', 'primary', next)); hint.innerHTML = '<kbd>Enter</kbd> dalej'; }
