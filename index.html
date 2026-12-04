@@ -231,6 +231,12 @@ kbd{font-family:inherit;border:1.5px solid var(--chalk-soft);border-bottom-width
 .mistakes{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin:6px 0 10px}
 .mistakes button{border:2px solid var(--pink);background:transparent;color:var(--pink);border-radius:52% 46% 55% 47%;padding:2px 14px;font-size:1.3rem}
 .summary .actions{min-height:0}
+.actions.abcd{flex-wrap:wrap;gap:10px}
+.actions.abcd .btn{max-width:none;flex:1 1 calc(50% - 10px);min-width:0}
+@media (min-width:960px){.actions.abcd .btn{flex-basis:calc(25% - 10px)}}
+.actions.abcd .btn kbd{font-size:.8em;margin-right:6px;color:var(--chalk-soft)}
+.actions.abcd .btn.ok{border-color:var(--green);color:var(--green)} .actions.abcd .btn.bad{border-color:var(--pink);color:var(--pink)}
+.actions.abcd .btn:disabled{cursor:default}
 
 /* ---------- my words ---------- */
 .words{margin-top:28px}
@@ -282,7 +288,7 @@ footer{color:var(--chalk-soft);text-align:center;font-size:1rem;padding:8px 14px
 
 <header class="top">
   <div class="wrap">
-    <div class="brand chalk"><span class="logo">Ab</span>Angielski<span class="ver" title="Wersja 2.3">2.3</span></div>
+    <div class="brand chalk"><span class="logo">Ab</span>Angielski<span class="ver" title="Wersja 2.4">2.4</span></div>
     <span class="wallet" id="wallet"></span>
     <button class="menu-btn" id="menu-btn" type="button" aria-haspopup="true" aria-expanded="false" aria-controls="menu">
       <span class="menu-title" id="menu-title"></span>
@@ -316,6 +322,7 @@ footer{color:var(--chalk-soft);text-align:center;font-size:1rem;padding:8px 14px
           <span class="label">Jak ćwiczę?</span>
           <div class="seg" id="mode-seg">
             <button type="button" data-v="pic">Obrazek</button>
+            <button type="button" data-v="abcd">ABCD</button>
             <button type="button" data-v="word">Słówko</button>
             <button type="button" data-v="listen">Posłuchaj</button>
             <button type="button" data-v="write">Napisz</button>
@@ -395,7 +402,7 @@ footer{color:var(--chalk-soft);text-align:center;font-size:1rem;padding:8px 14px
 </main>
 
 <footer>
-  Angielski 2.3 · kliknij obrazek w „Moich słówkach”, żeby usłyszeć słowo · postęp zapisuje się w tej przeglądarce
+  Angielski 2.4 · kliknij obrazek w „Moich słówkach”, żeby usłyszeć słowo · postęp zapisuje się w tej przeglądarce
   <div id="sum-slot"></div>
   <details class="credits">
     <summary>Zdjęcia i ilustracje (autorzy i licencje)</summary>
@@ -1225,6 +1232,28 @@ const FISZKI = (() => {
   }
   function giveUp() { if (phase !== 'question') return; reveal(); judge(false); }
 
+  // ABCD: the picture and four English words to pick from; wrong ones come from the same topic first, then the category,
+  // then the grade, never a word that could also be right (same Polish meaning or an accepted spelling)
+  const shuffle = a => { for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+  function options(w) {
+    const out = [w.en], taken = new Set([norm(w.en), ...(w.alt || []).map(norm)]);
+    const lv = catOf(w.cat).level;
+    for (const pool of [WORDS.filter(x => x.topic === w.topic), WORDS.filter(x => x.cat === w.cat), WORDS.filter(x => catOf(x.cat).level === lv)])
+      for (const x of shuffle([...pool])) {
+        if (out.length === 4) break;
+        if (taken.has(norm(x.en)) || x.pl === w.pl) continue;
+        taken.add(norm(x.en)); out.push(x.en);
+      }
+    return shuffle(out);
+  }
+  function choose(i) {
+    const c = cur();
+    if (phase !== 'question' || S.mode !== 'abcd' || !c.opts[i]) return;
+    c.chosen = c.opts[i];
+    reveal();
+    judge(c.chosen === c.w.en);
+  }
+
   let shownAt = 0; // when the current card appeared; "Umiem!" faster than 0.5 s earns no stars
   function showCard() {
     const c = cur();
@@ -1237,7 +1266,7 @@ const FISZKI = (() => {
     if (!c) return;
     const w = c.w;
     const badge = c.retry ? '<span class="badge">Jeszcze raz</span>' : '';
-    const ask = { ...ASK, ...catOf(w.cat).ask }[S.mode];
+    const ask = { ...ASK, ...catOf(w.cat).ask }[S.mode === 'abcd' ? 'pic' : S.mode];
     card.classList.toggle('writing', writing());
     if (writing()) {
       const top = S.mode === 'write' ? `${photo(w)}<p class="pl">${w.pl}</p>` : sayBtn(w.en, 'big');
@@ -1249,7 +1278,8 @@ const FISZKI = (() => {
       // a hint still lets the card count as known, but pays only the small "correction" stars
       $('hint-btn').onclick = () => { c.hinted = true; $('hint-btn').parentNode.textContent = pattern(w.en); $('answer').focus(); };
       setTimeout(() => phase === 'question' && cur() === c && $('answer') && $('answer').focus({ preventScroll: true }), 350);
-    } else if (S.mode === 'pic') {
+    } else if (S.mode === 'pic' || S.mode === 'abcd') {
+      if (S.mode === 'abcd') { c.opts = options(w); c.chosen = null; }
       $('front').innerHTML = `${badge}${photo(w)}<p class="prompt">${ask}</p>`;
     } else if (S.mode === 'word') {
       $('front').innerHTML = `${badge}<p class="word"><u>${w.en}</u>${sayBtn(w.en)}</p><p class="prompt">${ask}</p>`;
@@ -1273,8 +1303,18 @@ const FISZKI = (() => {
 
   function renderControls() {
     const a = $('actions'); a.innerHTML = '';
-    const hint = $('kbd-hint');
-    if (writing()) {
+    const hint = $('kbd-hint'), c = cur();
+    a.classList.toggle('abcd', S.mode === 'abcd');
+    if (S.mode === 'abcd' && c && c.opts && phase !== 'summary') {
+      // the answers stay after the pick, marked: green = right, pink = the wrong pick
+      c.opts.forEach((o, i) => {
+        const b = btn('', '', () => choose(i));
+        b.innerHTML = `<kbd>${'ABCD'[i]}</kbd>${esc(o)}`;
+        if (phase !== 'question') { b.disabled = true; if (o === c.w.en) b.classList.add('ok'); else if (o === c.chosen) b.classList.add('bad'); }
+        a.append(b);
+      });
+      hint.innerHTML = phase === 'question' ? 'Kliknij słówko albo naciśnij <kbd>A</kbd> <kbd>B</kbd> <kbd>C</kbd> <kbd>D</kbd>' : '<kbd>Enter</kbd> dalej';
+    } else if (writing()) {
       if (phase === 'question') { a.append(btn('Nie wiem', 'bad', giveUp)); hint.innerHTML = 'Wpisz słowo i naciśnij <kbd>Enter</kbd>'; }
       else if (phase === 'ok' || phase === 'bad') { a.append(btn('Dalej →', 'primary', next)); hint.innerHTML = '<kbd>Enter</kbd> dalej'; }
       else hint.innerHTML = '&nbsp;';
@@ -1322,7 +1362,7 @@ const FISZKI = (() => {
     renderStats();
     renderTiles();
     // a spelling mistake needs time to read the right word
-    nextTimer = setTimeout(next, writing() ? (ok ? 1600 : 4000) : ok ? 800 : 1300);
+    nextTimer = setTimeout(next, writing() ? (ok ? 1600 : 4000) : S.mode === 'abcd' ? (ok ? 1300 : 2600) : ok ? 800 : 1300);
   }
 
   function next() {
@@ -1367,13 +1407,19 @@ const FISZKI = (() => {
     const s = e.target.closest('[data-say]');
     if (s) { e.stopPropagation(); speech.say(s.dataset.say); }
   }, true);
-  $('card').addEventListener('click', e => { if (!writing() && !e.target.closest('[data-say]')) reveal(); });
+  $('card').addEventListener('click', e => { if (!writing() && S.mode !== 'abcd' && !e.target.closest('[data-say]')) reveal(); });
   document.addEventListener('keydown', e => {
     if ($('tab-fiszki').hidden || e.ctrlKey || e.metaKey || e.altKey) return;
     if (e.target.closest && e.target.closest('button') && (e.key === ' ' || e.key === 'Enter')) return;
     if (e.target.closest && e.target.closest('input')) return;
     if (phase === 'summary') { if (e.key === 'Enter') newRound(); return; }
     if (writing()) { if (e.key === 'Enter' && (phase === 'ok' || phase === 'bad')) { e.preventDefault(); next(); } return; }
+    if (S.mode === 'abcd') {
+      const i = 'abcd'.indexOf(e.key.toLowerCase()), j = '1234'.indexOf(e.key);
+      if (phase === 'question' && e.key.length === 1 && (i >= 0 || j >= 0)) choose(i >= 0 ? i : j);
+      else if (e.key === 'Enter' && (phase === 'ok' || phase === 'bad')) { e.preventDefault(); next(); }
+      return;
+    }
     if ((e.key === ' ' || e.key === 'Enter') && phase === 'question') { e.preventDefault(); reveal(); }
     else if (e.key === 'ArrowRight') judge(true);
     else if (e.key === 'ArrowLeft') judge(false);
