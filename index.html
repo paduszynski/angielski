@@ -54,7 +54,6 @@ a{color:var(--blue)}
 header.top{position:relative;z-index:10;border-bottom:2px solid var(--chalk-line)}
 header .wrap{display:flex;align-items:center;gap:12px;min-height:58px;padding-block:6px;position:relative}
 .brand{display:flex;align-items:center;gap:8px;font-size:1.7rem;line-height:1;flex:none}
-.logo{width:38px;height:38px;border:2px dashed var(--chalk);border-radius:50%;display:grid;place-items:center;font-size:1.15rem;transform:rotate(-8deg)}
 .ver{font-size:.8rem;color:var(--yellow);border:1.5px solid var(--yellow);border-radius:52% 46% 55% 47%;padding:0 6px;transform:rotate(-6deg);align-self:flex-start}
 .menu-btn{margin-left:auto;display:flex;align-items:center;gap:10px;border:2px solid var(--chalk);background:transparent;border-radius:9px 13px 8px 12px;padding:5px 10px;font-size:1.15rem;min-width:0}
 .menu-title{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-decoration:underline wavy var(--yellow) 1.5px;text-underline-offset:5px}
@@ -86,13 +85,14 @@ header.top .skb .skb-bar{width:28px;height:6px;background:var(--chalk-dim)}
 header.top .skb .skb-fl{color:var(--orange)}
 body .skb-fly{color:var(--yellow);text-shadow:0 2px 0 var(--board-deep),0 0 10px rgba(0,0,0,.5);font-size:34px}
 body .skb-fly small{color:var(--chalk);font-size:17px}
-/* phones: the pill (which grows with the 🔥 streak) gets its own chalk line under the brand, so the header never jumps or overflows */
+/* phones: two rows: the name with the star pill (which grows with the 🔥 streak), then the menu as a full-width bar
+   showing the open module and topic; the header never jumps or overflows */
 @media (max-width:639px){
-  header .wrap{flex-wrap:wrap;row-gap:2px;padding-bottom:8px}
-  .wallet{order:3;flex-basis:100%;justify-content:center;margin-left:0}
-  .wallet + .menu-btn{margin-left:auto}
+  header .wrap{flex-wrap:wrap;row-gap:8px;padding-bottom:10px}
+  .menu-btn,.wallet + .menu-btn{order:3;flex-basis:100%;margin-left:0;justify-content:space-between}
   header.top .skb{font-size:1.05rem;padding-block:4px}
 }
+@media (max-width:389px){header.top .skb .skb-lvl>span:first-child{display:none}}
 
 main{padding:12px 0 28px}
 
@@ -279,7 +279,7 @@ footer{color:var(--chalk-soft);text-align:center;font-size:1rem;padding:8px 14px
   .front .photo{height:80%}
   .tiles{grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:16px}
 }
-@media (max-width:359px){.menu-title{display:none}.brand{font-size:1.4rem}}
+@media (max-width:359px){.brand{font-size:1.45rem}}
 @media (max-height:640px) and (max-width:700px){.stats{display:none}.card{height:clamp(280px,60svh,420px)}}
 @media (prefers-reduced-motion: reduce){*{animation:none !important;transition:none !important}}
 </style>
@@ -291,7 +291,7 @@ footer{color:var(--chalk-soft);text-align:center;font-size:1rem;padding:8px 14px
 
 <header class="top">
   <div class="wrap">
-    <div class="brand chalk"><span class="logo">Ab</span>Angielski<span class="ver" title="Wersja 2.6">2.6</span></div>
+    <div class="brand chalk">Angielski<span class="ver" title="Wersja 2.7">2.7</span></div>
     <span class="wallet" id="wallet"></span>
     <button class="menu-btn" id="menu-btn" type="button" aria-haspopup="true" aria-expanded="false" aria-controls="menu">
       <span class="menu-title" id="menu-title"></span>
@@ -405,7 +405,7 @@ footer{color:var(--chalk-soft);text-align:center;font-size:1rem;padding:8px 14px
 </main>
 
 <footer>
-  Angielski 2.6 · kliknij obrazek w „Moich słówkach”, żeby usłyszeć słowo · postęp zapisuje się w tej przeglądarce
+  Angielski 2.7 · kliknij obrazek w „Moich słówkach”, żeby usłyszeć słowo · postęp zapisuje się w tej przeglądarce
   <div id="sum-slot"></div>
   <details class="credits">
     <summary>Zdjęcia i ilustracje (autorzy i licencje)</summary>
